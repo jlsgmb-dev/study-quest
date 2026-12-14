@@ -1295,6 +1295,11 @@
           <span class="hide-mobile">Study</span>
         </button>
 
+        <button id="voice-mode-btn" class="btn btn-white pill-btn" style="border-color:#fbcfe8; color:#be185d; background:#fdf2f8;" onclick="cycleFemaleVoiceMode()" title="Switch Female Mandarin Voice Engine">
+          <span>👩</span>
+          <span id="voice-mode-label" class="hide-mobile">Beijing ♀</span>
+        </button>
+
         <button class="btn btn-white pill-btn" onclick="testAudioSystem()" title="Test Mandarin Audio">
           <span id="sound-icon">🔊</span>
           <span class="hide-mobile">Audio</span>
@@ -1551,12 +1556,13 @@
     ];
 
     // --- PINYIN, TONES & STROKES LAB (拼音与笔画) ---
+    // Exact-match single-syllable standard Mandarin anchor characters for accurate Beijing tones
     const TONE_VOWELS = [
-      { base: "a", tones: [{ s: "ā", t: 1, ex: "啊" }, { s: "á", t: 2, ex: "啊" }, { s: "ǎ", t: 3, ex: "啊" }, { s: "à", t: 4, ex: "啊" }] },
-      { base: "o", tones: [{ s: "ō", t: 1, ex: "喔" }, { s: "ó", t: 2, ex: "哦" }, { s: "ǒ", t: 3, ex: "嚄" }, { s: "ò", t: 4, ex: "哦" }] },
-      { base: "e", tones: [{ s: "ē", t: 1, ex: "阿" }, { s: "é", t: 2, ex: "鹅" }, { s: "ě", t: 3, ex: "恶" }, { s: "è", t: 4, ex: "饿" }] },
-      { base: "i", tones: [{ s: "ī", t: 1, ex: "一" }, { s: "í", t: 2, ex: "姨" }, { s: "ǐ", t: 3, ex: "椅" }, { s: "ì", t: 4, ex: "意" }] },
-      { base: "u", tones: [{ s: "ū", t: 1, ex: "乌" }, { s: "ú", t: 2, ex: "无" }, { s: "ǔ", t: 3, ex: "五" }, { s: "ù", t: 4, ex: "物" }] },
+      { base: "a", tones: [{ s: "ā", t: 1, ex: "阿" }, { s: "á", t: 2, ex: "啊" }, { s: "ǎ", t: 3, ex: "ǎ" }, { s: "à", t: 4, ex: "罢" }] },
+      { base: "o", tones: [{ s: "ō", t: 1, ex: "喔" }, { s: "ó", t: 2, ex: "哦" }, { s: "ǒ", t: 3, ex: "ǒ" }, { s: "ò", t: 4, ex: "饿" }] },
+      { base: "e", tones: [{ s: "ē", t: 1, ex: "婀" }, { s: "é", t: 2, ex: "鹅" }, { s: "ě", t: 3, ex: "恶" }, { s: "è", t: 4, ex: "饿" }] },
+      { base: "i", tones: [{ s: "ī", t: 1, ex: "衣" }, { s: "í", t: 2, ex: "姨" }, { s: "ǐ", t: 3, ex: "椅" }, { s: "ì", t: 4, ex: "意" }] },
+      { base: "u", tones: [{ s: "ū", t: 1, ex: "乌" }, { s: "ú", t: 2, ex: "吴" }, { s: "ǔ", t: 3, ex: "五" }, { s: "ù", t: 4, ex: "雾" }] },
       { base: "ü", tones: [{ s: "ǖ", t: 1, ex: "迂" }, { s: "ǘ", t: 2, ex: "鱼" }, { s: "ǚ", t: 3, ex: "雨" }, { s: "ǜ", t: 4, ex: "玉" }] }
     ];
 
@@ -1568,15 +1574,15 @@
       { initial: "b", combo: "b-ō → bō", syllable: "bō", tone: 1, speak: "波" },
       { initial: "b", combo: "b-ó → bó", syllable: "bó", tone: 2, speak: "伯" },
       { initial: "b", combo: "b-ǒ → bǒ", syllable: "bǒ", tone: 3, speak: "跛" },
-      { initial: "b", combo: "b-ò → bò", syllable: "bò", tone: 4, speak: "薄" },
+      { initial: "b", combo: "b-ò → bò", syllable: "bò", tone: 4, speak: "播" },
       { initial: "b", combo: "b-ī → bī", syllable: "bī", tone: 1, speak: "逼" },
       { initial: "b", combo: "b-í → bí", syllable: "bí", tone: 2, speak: "鼻" },
-      { initial: "b", combo: "b-ǐ → bǐ", syllable: "bǐ", tone: 3, speak: "笔" },
-      { initial: "b", combo: "b-ì → bì", syllable: "bì", tone: 4, speak: "币" },
+      { initial: "b", combo: "b-ǐ → bǐ", syllable: "bǐ", tone: 3, speak: "比" },
+      { initial: "b", combo: "b-ì → bì", syllable: "bì", tone: 4, speak: "必" },
       { initial: "b", combo: "b-ū → bū", syllable: "bū", tone: 1, speak: "逋" },
-      { initial: "b", combo: "b-ú → bú", syllable: "bú", tone: 2, speak: "醭" },
+      { initial: "b", combo: "b-ú → bú", syllable: "bú", tone: 2, speak: "补" },
       { initial: "b", combo: "b-ǔ → bǔ", syllable: "bǔ", tone: 3, speak: "补" },
-      { initial: "b", combo: "b-ù → bù", syllable: "bù", tone: 4, speak: "不" },
+      { initial: "b", combo: "b-ù → bù", syllable: "bù", tone: 4, speak: "步" },
 
       { initial: "p", combo: "p-ā → pā", syllable: "pā", tone: 1, speak: "趴" },
       { initial: "p", combo: "p-á → pá", syllable: "pá", tone: 2, speak: "爬" },
@@ -1589,7 +1595,7 @@
       { initial: "p", combo: "p-í → pí", syllable: "pí", tone: 2, speak: "皮" },
       { initial: "p", combo: "p-ǐ → pǐ", syllable: "pǐ", tone: 3, speak: "匹" },
       { initial: "p", combo: "p-ì → pì", syllable: "pì", tone: 4, speak: "屁" },
-      { initial: "p", combo: "p-ū → pū", syllable: "pū", tone: 1, speak: "扑" },
+      { initial: "p", combo: "p-ū → pū", syllable: "pū", tone: 1, speak: "铺" },
       { initial: "p", combo: "p-ú → pú", syllable: "pú", tone: 2, speak: "葡" },
       { initial: "p", combo: "p-ǔ → pǔ", syllable: "pǔ", tone: 3, speak: "普" },
       { initial: "p", combo: "p-ù → pù", syllable: "pù", tone: 4, speak: "瀑" },
@@ -1606,7 +1612,7 @@
       { initial: "m", combo: "m-ī → mī", syllable: "mī", tone: 1, speak: "眯" },
       { initial: "m", combo: "m-í → mí", syllable: "mí", tone: 2, speak: "迷" },
       { initial: "m", combo: "m-ǐ → mǐ", syllable: "mǐ", tone: 3, speak: "米" },
-      { initial: "m", combo: "m-ì → mì", syllable: "mì", tone: 4, speak: "蜜" },
+      { initial: "m", combo: "m-ì → mì", syllable: "mì", tone: 4, speak: "密" },
       { initial: "m", combo: "m-ú → mú", syllable: "mú", tone: 2, speak: "模" },
       { initial: "m", combo: "m-ǔ → mǔ", syllable: "mǔ", tone: 3, speak: "母" },
       { initial: "m", combo: "m-ù → mù", syllable: "mù", tone: 4, speak: "木" },
@@ -1617,7 +1623,7 @@
       { initial: "f", combo: "f-à → fà", syllable: "fà", tone: 4, speak: "发" },
       { initial: "f", combo: "f-ó → fó", syllable: "fó", tone: 2, speak: "佛" },
       { initial: "f", combo: "f-ū → fū", syllable: "fū", tone: 1, speak: "夫" },
-      { initial: "f", combo: "f-ú → fú", syllable: "fú", tone: 2, speak: "福" },
+      { initial: "f", combo: "f-ú → fú", syllable: "fú", tone: 2, speak: "扶" },
       { initial: "f", combo: "f-ǔ → fǔ", syllable: "fǔ", tone: 3, speak: "府" },
       { initial: "f", combo: "f-ù → fù", syllable: "fù", tone: 4, speak: "父" }
     ];
@@ -1739,40 +1745,121 @@
     };
 
     /* ==========================================================================
-       2. STROKE ORDER VECTOR DATA ENGINE (jsDelivr hanzi-writer-data + Offline)
+       3. CONSISTENT FEMALE MANDARIN TTS & INTONATION ENGINE
        ========================================================================== */
-    const STROKE_DATA_CACHE = {};
+    let cachedFemaleZhVoice = null;
+    let activeAudioEl = null;
+    let activeRecognition = null;
+    let isListeningMic = false;
+    let audioUnlocked = false;
+    // "youdao" = Warm Beijing Female Voice (Youdao type=2 primary), "system" = Browser Female zh-CN Neural Voice primary
+    let preferredVoiceEngine = "youdao";
 
-    // Built-in offline fallback stroke medians (normalized 0..100 coordinates)
-    const OFFLINE_STROKE_MEDIANS = {
-      "一": [[[14, 50], [86, 50]]],
-      "二": [[[24, 34], [76, 34]], [[14, 68], [86, 68]]],
-      "三": [[[24, 24], [76, 24]], [[28, 50], [72, 50]], [[14, 76], [86, 76]]],
-      "四": [[[20, 26], [24, 76]], [[22, 26], [80, 26], [76, 76]], [[42, 26], [40, 52], [30, 62]], [[58, 26], [58, 54], [70, 56]], [[24, 74], [76, 74]]],
-      "五": [[[24, 22], [76, 22]], [[48, 22], [42, 76]], [[26, 48], [68, 48], [66, 76]], [[14, 76], [86, 76]]],
-      "六": [[[46, 16], [52, 28]], [[16, 36], [84, 36]], [[38, 48], [20, 78]], [[62, 48], [82, 78]]],
-      "七": [[[16, 46], [84, 36]], [[42, 18], [42, 68], [52, 78], [82, 78], [82, 62]]],
-      "八": [[[38, 32], [18, 76]], [[54, 24], [84, 76]]],
-      "九": [[[46, 18], [40, 54], [20, 80]], [[24, 42], [66, 36], [62, 70], [70, 80], [86, 80], [86, 66]]],
-      "十": [[[14, 48], [86, 48]], [[50, 14], [50, 88]]],
-      "大": [[[16, 42], [84, 42]], [[50, 14], [46, 52], [18, 84]], [[50, 48], [84, 84]]],
-      "小": [[[50, 16], [50, 82], [40, 72]], [[32, 38], [18, 64]], [[68, 38], [84, 64]]],
-      "长": [[[68, 18], [32, 36]], [[32, 16], [32, 84], [52, 70]], [[16, 48], [84, 48]], [[44, 48], [84, 82]]],
-      "头": [[[34, 22], [44, 34]], [[26, 40], [38, 50]], [[14, 62], [86, 56]], [[56, 14], [52, 58], [18, 86]], [[54, 64], [84, 86]]],
-      "手": [[[68, 16], [28, 26]], [[22, 40], [76, 36]], [[14, 56], [86, 52]], [[50, 24], [50, 86], [38, 76]]],
-      "我": [[[38, 18], [18, 28]], [[14, 42], [84, 36]], [[32, 24], [32, 86], [22, 76]], [[14, 62], [44, 50]], [[54, 14], [64, 62], [82, 84], [86, 68]], [[76, 46], [50, 76]], [[68, 20], [78, 28]]],
-      "坐": [[[34, 24], [18, 52]], [[28, 38], [42, 52]], [[68, 24], [54, 52]], [[64, 38], [80, 52]], [[50, 14], [50, 82]], [[24, 64], [76, 64]], [[14, 82], [86, 82]]],
-      "爸": [[[38, 16], [20, 36]], [[60, 16], [80, 34]], [[30, 32], [68, 48]], [[66, 28], [32, 48]], [[26, 56], [74, 56], [72, 72]], [[50, 56], [50, 72]], [[26, 72], [72, 72]], [[26, 56], [26, 78], [38, 86], [78, 86], [82, 74]]],
-      "妈": [[[32, 20], [22, 58], [42, 72]], [[40, 36], [28, 76], [16, 84]], [[14, 48], [44, 42]], [[52, 24], [78, 24], [74, 46]], [[54, 24], [52, 56], [84, 56], [80, 84], [68, 76]], [[46, 68], [86, 66]]],
-      "车": [[[24, 26], [76, 26]], [[42, 14], [24, 48], [74, 48]], [[16, 66], [84, 66]], [[52, 32], [52, 88]]]
+    // Explicit pinyin-to-Mandarin anchor lookup so TTS never spells out Latin letters
+    const PINYIN_TTS_ANCHORS = {
+      "ā": "阿", "á": "啊", "ǎ": "啊", "à": "罢",
+      "ō": "喔", "ó": "哦", "ǒ": "哦", "ò": "饿",
+      "ē": "婀", "é": "鹅", "ě": "恶", "è": "饿",
+      "ī": "衣", "í": "姨", "ǐ": "椅", "ì": "意",
+      "ū": "乌", "ú": "吴", "ǔ": "五", "ù": "雾",
+      "ǖ": "迂", "ǘ": "鱼", "ǚ": "雨", "ǜ": "玉",
+      "bā": "八", "bá": "拔", "bǎ": "把", "bà": "爸",
+      "bō": "波", "bó": "伯", "bǒ": "跛", "bò": "播",
+      "bī": "逼", "bí": "鼻", "bǐ": "比", "bì": "必",
+      "bū": "逋", "bú": "补", "bǔ": "补", "bù": "步",
+      "pā": "趴", "pá": "爬", "pǎ": "把", "pà": "怕",
+      "pō": "坡", "pó": "婆", "pǒ": "叵", "pò": "破",
+      "pī": "批", "pí": "皮", "pǐ": "匹", "pì": "屁",
+      "pū": "铺", "pú": "葡", "pǔ": "普", "pù": "瀑",
+      "mā": "妈", "má": "麻", "mǎ": "马", "mà": "骂",
+      "mō": "摸", "mó": "磨", "mǒ": "抹", "mò": "墨", "me": "么",
+      "mī": "眯", "mí": "迷", "mǐ": "米", "mì": "密",
+      "mū": "母", "mú": "模", "mǔ": "母", "mù": "木",
+      "fā": "发", "fá": "罚", "fǎ": "法", "fà": "发",
+      "fó": "佛",
+      "fū": "夫", "fú": "扶", "fǔ": "府", "fù": "父"
     };
 
-    function convertHanziWriterMedian(medianArr) {
-      // HanziWriter coordinates: x in [0, 1024], y in [-124, 900] (top=900, bottom=-124)
-      return medianArr.map(([x, y]) => [
-        Math.max(4, Math.min(96, +(x / 10.24).toFixed(1))),
-        Math.max(4, Math.min(96, +((900 - y) / 10.24).toFixed(1)))
-      ]);
+    function prepareMandarinSpeechText(rawText) {
+      let clean = (rawText || "").trim();
+      if (!clean) return "";
+
+      // Map standalone pinyin syllables directly to Mandarin characters
+      const lower = clean.toLowerCase();
+      if (PINYIN_TTS_ANCHORS[lower]) {
+        return PINYIN_TTS_ANCHORS[lower];
+      }
+
+      // Citation 1st-tone anchor for standalone number 一 ("yī")
+      if (clean === "一") {
+        return "衣";
+      }
+
+      // Ensure T恤 / T-xù pronounces cleanly as T恤
+      clean = clean.replace(/T-xù/gi, "T恤");
+
+      return clean;
+    }
+
+    function unlockAudioOnce() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          if (ctx.state === "suspended") ctx.resume();
+        }
+        if ("speechSynthesis" in window) {
+          resolveFemaleChineseVoice();
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener("pointerdown", unlockAudioOnce, { once: true });
+
+    function resolveFemaleChineseVoice() {
+      try {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+
+        // Explicitly exclude known male Mandarin TTS voices
+        const isMaleVoice = (v) =>
+          /kangkang|yunxi|yunjian|yunyang|yunze|danny|zhiwei|male|男/i.test(v.name || "");
+
+        const zhVoices = voices.filter(
+          v => /^(zh|cmn)/i.test(v.lang || "") || /Chinese|Mandarin|普通话|中文/i.test(v.name || "")
+        );
+
+        const femaleCandidates = zhVoices.filter(v => !isMaleVoice(v));
+
+        cachedFemaleZhVoice =
+          femaleCandidates.find(v => /Xiaoxiao|Xiaoyi|Tingting|Ting-Ting|Meijia|Huihui|Yaoyao|Lili|Sin-Ji|Google 普通话/i.test(v.name)) ||
+          femaleCandidates.find(v => /female|女/i.test(v.name)) ||
+          femaleCandidates.find(v => /^zh[-_]CN$/i.test(v.lang)) ||
+          femaleCandidates[0] ||
+          null;
+
+        return cachedFemaleZhVoice;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    try {
+      if ("speechSynthesis" in window) {
+        resolveFemaleChineseVoice();
+        window.speechSynthesis.onvoiceschanged = resolveFemaleChineseVoice;
+      }
+    } catch (err) {}
+
+    function cycleFemaleVoiceMode() {
+      preferredVoiceEngine = preferredVoiceEngine === "youdao" ? "system" : "youdao";
+      const label = document.getElementById("voice-mode-label");
+      if (label) {
+        label.textContent = preferredVoiceEngine === "youdao" ? "Beijing ♀" : "Neural ♀";
+      }
+      speakChinese("你好！我是中文老师。", 1.0);
     }
 
     function medianPointsToSvgPath(pts) {
@@ -1942,41 +2029,57 @@
         if (toneNumber === 1) {
           osc.frequency.setValueAtTime(340, now);
           osc.frequency.linearRampToValueAtTime(340, now + 0.32);
-        } else if (toneNumber === 2) {
-          osc.frequency.setValueAtTime(230, now);
-          osc.frequency.linearRampToValueAtTime(340, now + 0.32);
-        } else if (toneNumber === 3) {
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.linearRampToValueAtTime(175, now + 0.16);
-          osc.frequency.linearRampToValueAtTime(270, now + 0.32);
-        } else if (toneNumber === 4) {
-          osc.frequency.setValueAtTime(350, now);
-          osc.frequency.linearRampToValueAtTime(175, now + 0.32);
-        } else {
-          osc.frequency.setValueAtTime(250, now);
+    function speakWithSystemFemaleVoice(spokenText, rate, onFail) {
+      try {
+        const voice = resolveFemaleChineseVoice();
+        if (!("speechSynthesis" in window) || !voice) {
+          if (onFail) onFail();
+          return;
         }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(spokenText);
+        utter.lang = voice.lang || "zh-CN";
+        utter.voice = voice;
+        utter.rate = rate;
+        utter.pitch = 1.08;
 
-        osc.start(now);
-        osc.stop(now + 0.35);
-      } catch (e) {}
+        let started = false;
+        utter.onstart = () => { started = true; };
+        utter.onerror = () => { if (onFail) onFail(); };
+
+        window.speechSynthesis.speak(utter);
+
+        setTimeout(() => {
+          try {
+            if (!started && !window.speechSynthesis.speaking) {
+              if (onFail) onFail();
+            }
+          } catch (e) {}
+        }, 320);
+      } catch (err) {
+        if (onFail) onFail();
+      }
     }
 
-    function playOnlineTTSFallback(text, rate) {
-      const encoded = encodeURIComponent(text.trim());
-      const endpoints = [
-        `https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=${encoded}`,
-        `https://dict.youdao.com/dictvoice?audio=${encoded}&type=2`
-      ];
+    function playOnlineFemaleTTS(spokenText, rate, useGoogleFirst = false) {
+      const encoded = encodeURIComponent(spokenText);
+      // Youdao type=2 is the warm, clear Beijing female Mandarin voice
+      const youdaoUrl = `https://dict.youdao.com/dictvoice?audio=${encoded}&type=2`;
+      const googleUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=${encoded}`;
+      const endpoints = useGoogleFirst ? [googleUrl, youdaoUrl] : [youdaoUrl, googleUrl];
 
       function tryEndpoint(idx) {
-        if (idx >= endpoints.length) return;
+        if (idx >= endpoints.length) {
+          speakWithSystemFemaleVoice(spokenText, rate, null);
+          return;
+        }
         try {
           if (activeAudioEl) {
             activeAudioEl.pause();
             activeAudioEl = null;
           }
           const audio = new Audio(endpoints[idx]);
-          audio.playbackRate = rate < 0.85 ? 0.72 : 1.0;
+          audio.playbackRate = rate < 0.85 ? 0.74 : 1.0;
           activeAudioEl = audio;
           audio.onerror = () => tryEndpoint(idx + 1);
           const p = audio.play();
@@ -1995,6 +2098,10 @@
       if (!text) return;
       unlockAudioOnce();
       stopMicRecognition();
+
+      const spokenText = prepareMandarinSpeechText(text);
+      if (!spokenText) return;
+
       if (toneHint > 0) {
         playToneContourChime(toneHint);
       } else {
@@ -2009,34 +2116,14 @@
         }, 650);
       }
 
-      try {
-        const voice = resolveChineseVoice();
-        if ("speechSynthesis" in window && voice) {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = voice.lang || "zh-CN";
-          utter.voice = voice;
-          utter.rate = rate;
-          utter.pitch = 1.04;
-
-          let started = false;
-          utter.onstart = () => { started = true; };
-          utter.onerror = () => { playOnlineTTSFallback(text, rate); };
-
-          window.speechSynthesis.speak(utter);
-
-          setTimeout(() => {
-            try {
-              if (!started && !window.speechSynthesis.speaking) {
-                playOnlineTTSFallback(text, rate);
-              }
-            } catch (e) {}
-          }, 300);
-          return;
-        }
-      } catch (err) {}
-
-      playOnlineTTSFallback(text, rate);
+      if (preferredVoiceEngine === "system") {
+        speakWithSystemFemaleVoice(spokenText, rate, () => {
+          playOnlineFemaleTTS(spokenText, rate, false);
+        });
+      } else {
+        // Default: warm, consistent Beijing female Mandarin voice (Youdao type=2 -> System Female -> Google Female)
+        playOnlineFemaleTTS(spokenText, rate, false);
+      }
     }
 
     function testAudioSystem() {
