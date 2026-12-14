@@ -1,0 +1,4843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mandarin Quest • Chinese Language 2 (SY 2026–2027)</title>
+  <style>
+    :root {
+      --green: #58cc02;
+      --green-dark: #46a302;
+      --green-light: #d7ffb8;
+      --green-border: #a5ed6e;
+      --blue: #1cb0f6;
+      --blue-dark: #1899d6;
+      --blue-light: #ddf4ff;
+      --blue-border: #84d8ff;
+      --red: #ff4b4b;
+      --red-dark: #ea2b2b;
+      --red-light: #ffdfe0;
+      --red-border: #ffb2b5;
+      --yellow: #ffc800;
+      --yellow-dark: #d97706;
+      --purple: #a855f7;
+      --purple-dark: #7e22ce;
+      --purple-light: #f3e8ff;
+      --orange: #ff9600;
+      --orange-dark: #cc7800;
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      overflow-x: hidden;
+    }
+
+    .zh {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    }
+
+    body.hide-pinyin .pinyin {
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    /* Tactile 3D Buttons */
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 transparent !important;
+    }
+    .btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 3px 0 #e2e8f0;
+      color: #475569;
+    }
+    .btn-white:hover:not(:disabled) {
+      background: #f8fafc;
+    }
+
+    .btn-selected {
+      background: var(--blue-light);
+      border: 2px solid var(--blue-border);
+      box-shadow: 0 3px 0 var(--blue-border);
+      color: var(--blue-dark);
+    }
+
+    .btn-matched {
+      background: var(--green-light);
+      border: 2px solid var(--green-border);
+      box-shadow: 0 2px 0 var(--green-border);
+      color: var(--green-dark);
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .btn-green {
+      background: var(--green);
+      box-shadow: 0 4px 0 var(--green-dark);
+      color: #ffffff;
+    }
+    .btn-green:hover:not(:disabled) {
+      background: #61e002;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      box-shadow: 0 4px 0 var(--blue-dark);
+      color: #ffffff;
+    }
+    .btn-blue:hover:not(:disabled) {
+      background: #2bc0ff;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      box-shadow: 0 4px 0 var(--purple-dark);
+      color: #ffffff;
+    }
+    .btn-purple:hover:not(:disabled) {
+      background: #b76df9;
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      box-shadow: 0 4px 0 var(--orange-dark);
+      color: #ffffff;
+    }
+    .btn-orange:hover:not(:disabled) {
+      background: #ffa626;
+    }
+
+    .btn-red {
+      background: var(--red);
+      box-shadow: 0 4px 0 var(--red-dark);
+      color: #ffffff;
+    }
+
+    .btn-disabled {
+      background: #e2e8f0;
+      color: #94a3b8;
+      box-shadow: none;
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-5px); }
+      40%, 60% { transform: translateX(5px); }
+    }
+    .shake {
+      animation: shake 0.38s ease;
+      background: var(--red-light) !important;
+      border-color: var(--red) !important;
+      color: var(--red-dark) !important;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .pop-in {
+      animation: popIn 0.2s ease-out forwards;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(255, 75, 75, 0.55), 0 5px 0 var(--red-dark); }
+      70% { box-shadow: 0 0 0 18px rgba(255, 75, 75, 0), 0 5px 0 var(--red-dark); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 75, 75, 0), 0 5px 0 var(--red-dark); }
+    }
+    .mic-recording {
+      animation: pulseRing 1.3s infinite;
+      background: var(--red) !important;
+      color: #ffffff !important;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #ffffff;
+      border-bottom: 2px solid #e2e8f0;
+      padding: 8px 10px;
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--green);
+      box-shadow: 0 3px 0 var(--green-dark);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-title {
+      display: none;
+    }
+    @media (min-width: 820px) {
+      .brand-title {
+        display: block;
+        line-height: 1.2;
+      }
+    }
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 800;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .brand-main {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .progress-track {
+      flex: 1;
+      max-width: 200px;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .pill-btn {
+      padding: 6px 8px;
+      border-radius: 11px;
+      font-size: 11.5px;
+    }
+    .hide-mobile {
+      display: none;
+    }
+    @media (min-width: 600px) {
+      .hide-mobile {
+        display: inline;
+      }
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 5px 7px;
+      border-radius: 11px;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+    .stat-xp {
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      color: #d97706;
+    }
+    .stat-heart {
+      background: #fff1f2;
+      border: 2px solid #fecdd3;
+      color: #e11d48;
+    }
+
+    /* Main Stage */
+    .main-container {
+      flex: 1;
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 16px 14px 135px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    /* Home Screen */
+    .home-hero {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .home-hero h1 {
+      font-size: 24px;
+      font-weight: 900;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+    .home-hero p {
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .mode-banner {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mode-toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+    }
+    .mode-pill {
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      border: none;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .mode-pill.active {
+      background: #ffffff;
+      color: #1e293b;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .lesson-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .lesson-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 3px 0 #e2e8f0;
+    }
+    @media (min-width: 620px) {
+      .lesson-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .lesson-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      font-size: 24px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .lesson-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .lesson-tag {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .lesson-name-zh {
+      font-size: 17px;
+      font-weight: 900;
+      color: #1e293b;
+      margin: 2px 0;
+    }
+    .lesson-name-en {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      line-height: 1.35;
+    }
+    .lesson-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Question Header */
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .q-badge {
+      display: inline-block;
+      background: #f3e8ff;
+      color: #7e22ce;
+      border: 1.5px solid #e9d5ff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .q-badge.speaking {
+      background: #ffe4e6;
+      color: #be123c;
+      border-color: #fecdd3;
+    }
+    .q-counter {
+      font-size: 12px;
+      font-weight: 800;
+      color: #94a3b8;
+    }
+    .q-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 16px;
+      line-height: 1.35;
+    }
+    @media (min-width: 640px) {
+      .q-title {
+        font-size: 22px;
+      }
+    }
+
+    /* Prompt Card */
+    .prompt-box {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .speaker-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .prompt-pinyin {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 2px;
+    }
+    .prompt-hanzi {
+      font-size: 24px;
+      font-weight: 900;
+      color: #1e293b;
+    }
+
+    /* Stroke SVG Box */
+    .stroke-prompt-box {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+    .tian-zi-ge {
+      width: 96px;
+      height: 96px;
+      background: #fffbeb;
+      border: 2.5px solid #f59e0b;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Speaking Challenge Card */
+    .speak-stage {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .speak-target-zh {
+      font-size: 28px;
+      font-weight: 900;
+      color: #1e293b;
+      margin: 4px 0;
+    }
+    .speak-target-en {
+      font-size: 14px;
+      font-weight: 700;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .speak-audio-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .mic-btn {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      flex-direction: column;
+      gap: 4px;
+      margin: 0 auto;
+    }
+    .transcript-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .self-check-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px solid #f1f5f9;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Option Grids */
+    .options-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 560px) {
+      .options-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .option-card {
+      padding: 16px 14px;
+      border-radius: 20px;
+      min-height: 76px;
+      flex-direction: column;
+      text-align: center;
+      gap: 4px;
+    }
+    .option-pinyin {
+      font-size: 13px;
+      font-weight: 800;
+      color: #64748b;
+    }
+    .option-main-zh {
+      font-size: 21px;
+      font-weight: 900;
+    }
+    .option-main-en {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    /* Word Bank */
+    .sentence-tray {
+      min-height: 78px;
+      background: #f1f5f9;
+      border: 2px dashed #cbd5e1;
+      border-radius: 20px;
+      padding: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .tray-placeholder {
+      font-size: 14px;
+      font-weight: 700;
+      color: #94a3b8;
+      padding: 4px 6px;
+    }
+    .word-bank-pool {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .word-tile {
+      padding: 8px 14px;
+      border-radius: 16px;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .word-tile-ghost {
+      padding: 8px 14px;
+      border-radius: 16px;
+      background: #e2e8f0;
+      border: 2px solid #e2e8f0;
+      color: transparent;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+    .tile-pinyin {
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .tile-hanzi {
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    /* Listening Controls */
+    .listen-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 14px 0 22px;
+    }
+    .listen-big {
+      width: 92px;
+      height: 92px;
+      border-radius: 24px;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .listen-slow {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--blue-dark);
+    }
+    .listen-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .listen-option {
+      padding: 15px 16px;
+      border-radius: 18px;
+      justify-content: flex-start;
+      text-align: left;
+      gap: 12px;
+    }
+    .listen-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1.5px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    /* Matching Pairs */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .match-card {
+      height: 74px;
+      border-radius: 18px;
+      padding: 10px;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    /* Dialogue Blank */
+    .dialogue-box {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .speaker-a-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .bubble-a {
+      background: #f1f5f9;
+      border-radius: 18px;
+      border-top-left-radius: 4px;
+      padding: 12px 14px;
+      flex: 1;
+    }
+    .bubble-b {
+      background: #ecfdf5;
+      border: 2px solid #a7f3d0;
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .speaker-tag {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .blank-slot {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 82px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      border-bottom: 3px solid #cbd5e1;
+      background: #ffffff;
+      color: #94a3b8;
+      margin: 0 4px;
+      vertical-align: middle;
+    }
+    .blank-slot.filled {
+      background: var(--blue-light);
+      border-bottom-color: var(--blue);
+      color: var(--blue-dark);
+    }
+    .choices-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    /* Sticky Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: #ffffff;
+      border-top: 2px solid #e2e8f0;
+      padding: 12px 16px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .bottom-bar.state-correct {
+      background: var(--green-light);
+      border-top-color: var(--green-border);
+    }
+    .bottom-bar.state-wrong {
+      background: var(--red-light);
+      border-top-color: var(--red-border);
+    }
+    .bottom-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .feedback-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 200px;
+    }
+    .feedback-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: #ffffff;
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .feedback-title {
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .feedback-sub {
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+    .action-btn-main {
+      min-width: 136px;
+      padding: 13px 18px;
+      border-radius: 15px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .action-btn-skip {
+      padding: 13px 14px;
+      border-radius: 15px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-box {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 18px;
+      background: #f0f9ff;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 8px 14px 0;
+      border-bottom: 2px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .tab-btn {
+      padding: 7px 10px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 11.5px;
+      color: #64748b;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--blue-dark);
+      border-bottom-color: var(--blue);
+      background: #f0f9ff;
+      border-radius: 10px 10px 0 0;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .flashcard {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #cbd5e1;
+      border-radius: 22px;
+      min-height: 210px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      margin: 12px auto 16px;
+      max-width: 400px;
+    }
+
+    .study-section-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: #7e22ce;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 14px 0 8px;
+    }
+    .study-section-title:first-child {
+      margin-top: 0;
+    }
+
+    .complete-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 26px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 400px;
+      margin: 20px auto 24px;
+    }
+    .stat-box {
+      border-radius: 18px;
+      padding: 12px 8px;
+    }
+
+    /* ==========================================================================
+       WRITING PRACTICE STUDIO (田字格 + STROKE SEQUENCE ENGINE)
+       ========================================================================== */
+    .writing-studio {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 3px 0 #e2e8f0;
+    }
+    .writing-deck-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .deck-pill {
+      padding: 6px 11px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      cursor: pointer;
+    }
+    .deck-pill.active {
+      background: #fffbeb;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    .writing-levels {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 600px) {
+      .writing-levels {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .level-pill {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .level-pill.active {
+      background: #ffffff;
+      color: #1e293b;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    }
+    .writing-word-header {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .char-tabs-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .char-tab {
+      min-width: 48px;
+      height: 48px;
+      padding: 4px 10px;
+      border-radius: 13px;
+      font-size: 22px;
+      font-weight: 900;
+      position: relative;
+    }
+    .char-tab.mastered-dot::after {
+      content: "⭐";
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      font-size: 12px;
+    }
+
+    /* Stroke Sequence Bar */
+    .stroke-seq-panel {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .stroke-seq-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .stroke-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .stroke-step-pill {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 7px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 900;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+    }
+    .stroke-step-pill.done {
+      background: var(--green-light);
+      border-color: var(--green-border);
+      color: var(--green-dark);
+    }
+    .stroke-step-pill.active {
+      background: var(--red);
+      border-color: var(--red-dark);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    /* Tianzige Canvas Frame */
+    .tianzige-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 6px 0 12px;
+    }
+    .tianzige-frame {
+      position: relative;
+      width: min(310px, 82vw);
+      height: min(310px, 82vw);
+      background: #fffdf9;
+      border: 4px solid #ef4444;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(239, 68, 68, 0.12);
+      overflow: hidden;
+      touch-action: none;
+    }
+    .tianzige-grid-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .tianzige-vector-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .tianzige-guide-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      font-family: "KaiTi", "STKaiti", "BiauKai", "PingFang SC", "Microsoft YaHei", serif;
+      font-size: min(230px, 60vw);
+      line-height: 1;
+      color: rgba(148, 163, 184, 0.32);
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+    .tianzige-guide-layer.reveal-overlay {
+      color: rgba(22, 163, 74, 0.4);
+    }
+    .tianzige-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    .stroke-counter-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #bae6fd;
+      color: #0369a1;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .star-stamp-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #fef08a;
+      border: 2px solid #eab308;
+      color: #854d0e;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .guided-feedback-pill {
+      margin-top: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .writing-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .custom-write-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 2px dashed #e2e8f0;
+    }
+    .custom-write-input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: inherit;
+      color: #1e293b;
+      outline: none;
+    }
+    .custom-write-input:focus {
+      border-color: var(--blue);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="goHome()" title="Back to Lessons Menu">
+        <div class="brand-badge zh">学</div>
+        <div class="brand-title">
+          <div id="topbar-unit" class="brand-sub">Chinese Language 2 • SY 2026–2027</div>
+          <div id="topbar-lesson" class="brand-main zh">选择课程 • All Lessons</div>
+        </div>
+      </div>
+
+      <div id="progress-wrapper" class="progress-track hidden">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div class="nav-controls">
+        <button class="btn btn-white pill-btn" onclick="goHome()" title="Home / Lessons">
+          <span>🏠</span>
+          <span class="hide-mobile">Home</span>
+        </button>
+
+        <button class="btn btn-white pill-btn" onclick="startCourse(state.courseId)" title="Quiz & Speaking">
+          <span>🎮</span>
+          <span class="hide-mobile">Quiz</span>
+        </button>
+
+        <button class="btn btn-white pill-btn" style="border-color:#fde68a; color:#b45309; background:#fffbeb;" onclick="openWritingStudio()" title="Tianzige Writing & Stroke Order">
+          <span>✍️</span>
+          <span class="hide-mobile">Write</span>
+        </button>
+
+        <button class="btn btn-white pill-btn" onclick="openStudyModal()" title="Study Deck">
+          <span>📖</span>
+          <span class="hide-mobile">Study</span>
+        </button>
+
+        <button class="btn btn-white pill-btn" onclick="testAudioSystem()" title="Test Mandarin Audio">
+          <span id="sound-icon">🔊</span>
+          <span class="hide-mobile">Audio</span>
+        </button>
+
+        <button id="pinyin-btn" class="btn btn-selected pill-btn" onclick="togglePinyin()" title="Toggle Pinyin">
+          <span>拼</span>
+          <span class="hide-mobile">Pinyin</span>
+        </button>
+
+        <div class="stat-pill stat-xp">
+          <span>⚡</span>
+          <span id="xp-count">0</span>
+        </div>
+
+        <div class="stat-pill stat-heart">
+          <span>❤️</span>
+          <span id="hearts-count">5</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN STAGE -->
+  <main class="main-container">
+    <div id="game-stage">
+      <div style="text-align:center; padding:40px; font-weight:800; color:#64748b;">
+        Loading Mandarin Quest...
+      </div>
+    </div>
+  </main>
+
+  <!-- STICKY BOTTOM ACTION BAR -->
+  <footer id="bottom-bar" class="bottom-bar hidden">
+    <div class="bottom-inner">
+      <div class="feedback-area">
+        <div id="fb-icon" class="feedback-badge hidden">✓</div>
+        <div>
+          <div id="fb-title" class="feedback-title"></div>
+          <div id="fb-sub" class="feedback-sub zh"></div>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button id="skip-btn" class="btn btn-white action-btn-skip" onclick="skipQuestion()">Skip</button>
+        <button id="primary-btn" class="btn btn-disabled action-btn-main" onclick="handlePrimaryAction()" disabled>Check</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STUDY DECK MODAL -->
+  <div id="study-modal" class="modal-overlay">
+    <div class="modal-box pop-in">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:17px; font-weight:900; color:#1e293b;">📖 Chinese Language 2 Study Guide</div>
+          <div style="font-size:12px; font-weight:700; color:#64748b;">Tap any word, sentence, or pinyin syllable to hear pronunciation</div>
+        </div>
+        <button class="btn btn-white" style="width:36px; height:36px; border-radius:10px;" onclick="closeStudyModal()">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button id="tab-flashcards" class="tab-btn active" onclick="switchStudyTab('flashcards')">🎴 Flashcards</button>
+        <button id="tab-lesson1" class="tab-btn" onclick="switchStudyTab('lesson1')">1️⃣ L1 Features</button>
+        <button id="tab-lesson2" class="tab-btn" onclick="switchStudyTab('lesson2')">2️⃣ L2 Community</button>
+        <button id="tab-lesson3" class="tab-btn" onclick="switchStudyTab('lesson3')">3️⃣ L3–4A Family</button>
+        <button id="tab-lesson4" class="tab-btn" onclick="switchStudyTab('lesson4')">4️⃣ L4B Clothes</button>
+        <button id="tab-lab" class="tab-btn" onclick="switchStudyTab('lab')">🎵 Pinyin & Strokes</button>
+      </div>
+
+      <div id="study-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- OUT OF HEARTS MODAL -->
+  <div id="hearts-modal" class="modal-overlay">
+    <div class="modal-box pop-in" style="max-width:400px; padding:26px; text-align:center;">
+      <div style="font-size:52px; margin-bottom:8px;">💔</div>
+      <h2 style="font-size:22px; font-weight:900; margin-bottom:8px;">Out of Hearts!</h2>
+      <p style="font-size:14px; font-weight:700; color:#64748b; margin-bottom:20px;">
+        Take a breath and refill your hearts to keep practicing!
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn btn-green" style="padding:14px; border-radius:16px; font-size:15px;" onclick="refillHearts()">
+          ❤️ Refill 5 Hearts & Continue
+        </button>
+        <button class="btn btn-blue" style="padding:14px; border-radius:16px; font-size:15px;" onclick="closeHeartsModal(); openStudyModal();">
+          📖 Review Study Guide
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. COMPLETE CHINESE LANGUAGE 2 (SY 2026-2027) CURRICULUM DATA
+       ========================================================================== */
+
+    // --- LESSON 1: Physical Features & Numbers 1-10 (第一课 长相) ---
+    const LESSON1_VOCAB = [
+      { hanzi: "头", pinyin: "tóu", en: "head", lesson: "Lesson 1" },
+      { hanzi: "眼睛", pinyin: "yǎnjing", en: "eyes", lesson: "Lesson 1" },
+      { hanzi: "鼻子", pinyin: "bízi", en: "nose", lesson: "Lesson 1" },
+      { hanzi: "嘴巴", pinyin: "zuǐba", en: "mouth", lesson: "Lesson 1" },
+      { hanzi: "耳朵", pinyin: "ěrduo", en: "ears", lesson: "Lesson 1" },
+      { hanzi: "头发", pinyin: "tóufa", en: "hair", lesson: "Lesson 1" },
+      { hanzi: "牙齿", pinyin: "yáchǐ", en: "teeth", lesson: "Lesson 1" },
+      { hanzi: "手", pinyin: "shǒu", en: "hand", lesson: "Lesson 1" },
+      { hanzi: "脚", pinyin: "jiǎo", en: "foot", lesson: "Lesson 1" },
+      { hanzi: "长", pinyin: "cháng", en: "long", lesson: "Lesson 1" },
+      { hanzi: "短", pinyin: "duǎn", en: "short", lesson: "Lesson 1" },
+      { hanzi: "大", pinyin: "dà", en: "big", lesson: "Lesson 1" },
+      { hanzi: "小", pinyin: "xiǎo", en: "small", lesson: "Lesson 1" },
+      { hanzi: "老师", pinyin: "lǎoshī", en: "teacher", lesson: "Lesson 1" },
+      { hanzi: "一", pinyin: "yī", en: "1 (one)", lesson: "Lesson 1" },
+      { hanzi: "二", pinyin: "èr", en: "2 (two)", lesson: "Lesson 1" },
+      { hanzi: "三", pinyin: "sān", en: "3 (three)", lesson: "Lesson 1" },
+      { hanzi: "四", pinyin: "sì", en: "4 (four)", lesson: "Lesson 1" },
+      { hanzi: "五", pinyin: "wǔ", en: "5 (five)", lesson: "Lesson 1" },
+      { hanzi: "六", pinyin: "liù", en: "6 (six)", lesson: "Lesson 1" },
+      { hanzi: "七", pinyin: "qī", en: "7 (seven)", lesson: "Lesson 1" },
+      { hanzi: "八", pinyin: "bā", en: "8 (eight)", lesson: "Lesson 1" },
+      { hanzi: "九", pinyin: "jiǔ", en: "9 (nine)", lesson: "Lesson 1" },
+      { hanzi: "十", pinyin: "shí", en: "10 (ten)", lesson: "Lesson 1" }
+    ];
+
+    const LESSON1_SENTENCES = [
+      { hanzi: "大大的眼睛", pinyin: "dàdà de yǎnjing", en: "big eyes (AA的 reduplication)" },
+      { hanzi: "小小的鼻子", pinyin: "xiǎoxiǎo de bízi", en: "small nose" },
+      { hanzi: "长长的头发", pinyin: "chángcháng de tóufa", en: "long hair" },
+      { hanzi: "短短的头发", pinyin: "duǎnduǎn de tóufa", en: "short hair" },
+      { hanzi: "我有大大的眼睛。", pinyin: "Wǒ yǒu dàdà de yǎnjing.", en: "I have big eyes." },
+      { hanzi: "我有长长的头发。", pinyin: "Wǒ yǒu chángcháng de tóufa.", en: "I have long hair." }
+    ];
+
+    // --- LESSON 2: Community, Transportation & Time (第二课 社区和交通工具) ---
+    const LESSON2_VOCAB = [
+      { hanzi: "社区", pinyin: "shèqū", en: "community", lesson: "Lesson 2" },
+      { hanzi: "交通工具", pinyin: "jiāotōng gōngjù", en: "transportation", lesson: "Lesson 2" },
+      { hanzi: "学校", pinyin: "xuéxiào", en: "school", lesson: "Lesson 2" },
+      { hanzi: "教会", pinyin: "jiàohuì", en: "church", lesson: "Lesson 2" },
+      { hanzi: "医院", pinyin: "yīyuàn", en: "hospital", lesson: "Lesson 2" },
+      { hanzi: "商场", pinyin: "shāngchǎng", en: "shopping mall", lesson: "Lesson 2" },
+      { hanzi: "电车", pinyin: "diànchē", en: "tram", lesson: "Lesson 2" },
+      { hanzi: "自行车", pinyin: "zìxíngchē", en: "bicycle", lesson: "Lesson 2" },
+      { hanzi: "公交车", pinyin: "gōngjiāochē", en: "bus", lesson: "Lesson 2" },
+      { hanzi: "出租车", pinyin: "chūzūchē", en: "taxi", lesson: "Lesson 2" },
+      { hanzi: "火车", pinyin: "huǒchē", en: "train", lesson: "Lesson 2" },
+      { hanzi: "飞机", pinyin: "fēijī", en: "airplane", lesson: "Lesson 2" },
+      { hanzi: "坐", pinyin: "zuò", en: "to sit / take transport", lesson: "Lesson 2" },
+      { hanzi: "骑", pinyin: "qí", en: "to ride (straddling)", lesson: "Lesson 2" },
+      { hanzi: "今天", pinyin: "jīntiān", en: "today", lesson: "Lesson 2" },
+      { hanzi: "每天", pinyin: "měitiān", en: "every day", lesson: "Lesson 2" },
+      { hanzi: "早上", pinyin: "zǎoshang", en: "morning", lesson: "Lesson 2" },
+      { hanzi: "中午", pinyin: "zhōngwǔ", en: "noon", lesson: "Lesson 2" },
+      { hanzi: "下午", pinyin: "xiàwǔ", en: "afternoon", lesson: "Lesson 2" },
+      { hanzi: "晚上", pinyin: "wǎnshang", en: "evening / night", lesson: "Lesson 2" },
+      { hanzi: "回家", pinyin: "huí jiā", en: "go home", lesson: "Lesson 2" },
+      { hanzi: "上学", pinyin: "shàngxué", en: "go to school", lesson: "Lesson 2" },
+      { hanzi: "中国", pinyin: "Zhōngguó", en: "China", lesson: "Lesson 2" },
+      { hanzi: "中国城", pinyin: "Zhōngguóchéng", en: "Chinatown", lesson: "Lesson 2" }
+    ];
+
+    const LESSON2_SENTENCES = [
+      { hanzi: "我们的社区有学校、教会、商场和医院。", pinyin: "Wǒmen de shèqū yǒu xuéxiào, jiàohuì, shāngchǎng hé yīyuàn.", en: "Our community has a school, church, mall, and hospital." },
+      { hanzi: "今天早上，我坐电车去学校。", pinyin: "Jīntiān zǎoshang, wǒ zuò diànchē qù xuéxiào.", en: "This morning, I took the tram to school." },
+      { hanzi: "下午，我坐公交车回家。", pinyin: "Xiàwǔ, wǒ zuò gōngjiāochē huí jiā.", en: "In the afternoon, I take the bus home." },
+      { hanzi: "晚上，我和妈妈坐出租车去教会。", pinyin: "Wǎnshang, wǒ hé māma zuò chūzūchē qù jiàohuì.", en: "In the evening, mom and I take a taxi to church." },
+      { hanzi: "爸爸坐飞机去中国了。", pinyin: "Bàba zuò fēijī qù Zhōngguó le.", en: "Dad took an airplane to China." },
+      { hanzi: "哥哥坐火车去中国城了。", pinyin: "Gēge zuò huǒchē qù Zhōngguóchéng le.", en: "Older brother took a train to Chinatown." },
+      { hanzi: "我喜欢每天骑自行车。", pinyin: "Wǒ xǐhuān měitiān qí zìxíngchē.", en: "I like riding a bicycle every day." },
+      { hanzi: "我每天早上骑自行车去上学。", pinyin: "Wǒ měitiān zǎoshang qí zìxíngchē qù shàngxué.", en: "I ride a bicycle to school every morning." },
+      { hanzi: "妈妈每天坐电车去商场。", pinyin: "Māma měitiān zuò diànchē qù shāngchǎng.", en: "Mom takes the tram to the mall every day." }
+    ];
+
+    // --- LESSON 3-4A: Family Members, Occupations & Numbers 17-80 (第三-四课 家庭成员和职业) ---
+    const LESSON3_VOCAB = [
+      { hanzi: "家庭成员", pinyin: "jiātíng chéngyuán", en: "family members", lesson: "Lesson 3–4A" },
+      { hanzi: "职业", pinyin: "zhíyè", en: "occupation", lesson: "Lesson 3–4A" },
+      { hanzi: "爷爷", pinyin: "yéye", en: "paternal grandpa", lesson: "Lesson 3–4A" },
+      { hanzi: "奶奶", pinyin: "nǎinai", en: "paternal grandma", lesson: "Lesson 3–4A" },
+      { hanzi: "爸爸", pinyin: "bàba", en: "dad", lesson: "Lesson 3–4A" },
+      { hanzi: "妈妈", pinyin: "māma", en: "mom", lesson: "Lesson 3–4A" },
+      { hanzi: "哥哥", pinyin: "gēge", en: "older brother", lesson: "Lesson 3–4A" },
+      { hanzi: "姐姐", pinyin: "jiějie", en: "older sister", lesson: "Lesson 3–4A" },
+      { hanzi: "弟弟", pinyin: "dìdi", en: "younger brother", lesson: "Lesson 3–4A" },
+      { hanzi: "妹妹", pinyin: "mèimei", en: "younger sister", lesson: "Lesson 3–4A" },
+      { hanzi: "老师", pinyin: "lǎoshī", en: "teacher", lesson: "Lesson 3–4A" },
+      { hanzi: "学生", pinyin: "xuéshēng", en: "student", lesson: "Lesson 3–4A" },
+      { hanzi: "医生", pinyin: "yīshēng", en: "doctor", lesson: "Lesson 3–4A" },
+      { hanzi: "商人", pinyin: "shāngrén", en: "businessperson", lesson: "Lesson 3–4A" },
+      { hanzi: "律师", pinyin: "lǜshī", en: "lawyer", lesson: "Lesson 3–4A" },
+      { hanzi: "经理", pinyin: "jīnglǐ", en: "manager", lesson: "Lesson 3–4A" },
+      { hanzi: "很忙", pinyin: "hěn máng", en: "very busy", lesson: "Lesson 3–4A" },
+      { hanzi: "都", pinyin: "dōu", en: "both / all", lesson: "Lesson 3–4A" },
+      { hanzi: "吗", pinyin: "ma", en: "yes/no question particle", lesson: "Lesson 3–4A" },
+      { hanzi: "呢", pinyin: "ne", en: "follow-up question particle", lesson: "Lesson 3–4A" },
+      { hanzi: "和", pinyin: "hé", en: "and", lesson: "Lesson 3–4A" },
+      { hanzi: "工作", pinyin: "gōngzuò", en: "work / job", lesson: "Lesson 3–4A" },
+      { hanzi: "几口人", pinyin: "jǐ kǒu rén", en: "how many family members", lesson: "Lesson 3–4A" },
+      { hanzi: "兄弟姐妹", pinyin: "xiōngdì jiěmèi", en: "siblings", lesson: "Lesson 3–4A" },
+      { hanzi: "十七", pinyin: "shíqī", en: "17", lesson: "Lesson 3–4A" },
+      { hanzi: "十八", pinyin: "shíbā", en: "18", lesson: "Lesson 3–4A" },
+      { hanzi: "十九", pinyin: "shíjiǔ", en: "19", lesson: "Lesson 3–4A" },
+      { hanzi: "二十", pinyin: "èrshí", en: "20", lesson: "Lesson 3–4A" },
+      { hanzi: "三十", pinyin: "sānshí", en: "30", lesson: "Lesson 3–4A" },
+      { hanzi: "四十", pinyin: "sìshí", en: "40", lesson: "Lesson 3–4A" },
+      { hanzi: "五十", pinyin: "wǔshí", en: "50", lesson: "Lesson 3–4A" },
+      { hanzi: "六十", pinyin: "liùshí", en: "60", lesson: "Lesson 3–4A" },
+      { hanzi: "七十", pinyin: "qīshí", en: "70", lesson: "Lesson 3–4A" },
+      { hanzi: "八十", pinyin: "bāshí", en: "80", lesson: "Lesson 3–4A" }
+    ];
+
+    const LESSON3_SENTENCES = [
+      { hanzi: "你妈妈工作吗？工作 / 不工作。", pinyin: "Nǐ māma gōngzuò ma? Gōngzuò / Bù gōngzuò.", en: "Does your mom work? Works / Doesn't work." },
+      { hanzi: "我爸爸是商人，我妈妈是老师。你爸爸妈妈呢？", pinyin: "Wǒ bàba shì shāngrén, wǒ māma shì lǎoshī. Nǐ bàba māma ne?", en: "My dad is a businessperson, my mom is a teacher. What about your parents?" },
+      { hanzi: "我爸爸是经理，我妈妈不工作。", pinyin: "Wǒ bàba shì jīnglǐ, wǒ māma bù gōngzuò.", en: "My dad is a manager, my mom doesn't work." },
+      { hanzi: "我和妈妈 / 爷爷、奶奶和我 / 我和哥哥", pinyin: "Wǒ hé māma / Yéye, nǎinai hé wǒ / Wǒ hé gēge", en: "Mom and I / Grandpa, grandma and I / Older brother and I" },
+      { hanzi: "你家有几口人？", pinyin: "Nǐ jiā yǒu jǐ kǒu rén?", en: "How many people are in your family?" },
+      { hanzi: "你有兄弟姐妹吗？", pinyin: "Nǐ yǒu xiōngdì jiěmèi ma?", en: "Do you have siblings?" },
+      { hanzi: "你爸爸做什么工作？", pinyin: "Nǐ bàba zuò shénme gōngzuò?", en: "What job does your dad do?" }
+    ];
+
+    // --- LESSON 4B: Different Colored Clothes (第四课 不同颜色的服装) ---
+    const LESSON4_VOCAB = [
+      { hanzi: "不同", pinyin: "bùtóng", en: "different", lesson: "Lesson 4B" },
+      { hanzi: "颜色", pinyin: "yánsè", en: "color", lesson: "Lesson 4B" },
+      { hanzi: "服装", pinyin: "fúzhuāng", en: "clothing", lesson: "Lesson 4B" },
+      { hanzi: "穿", pinyin: "chuān", en: "to wear", lesson: "Lesson 4B" },
+      { hanzi: "裙子", pinyin: "qúnzi", en: "skirt / dress", lesson: "Lesson 4B" },
+      { hanzi: "鞋子", pinyin: "xiézi", en: "shoes", lesson: "Lesson 4B" },
+      { hanzi: "T恤", pinyin: "T-xù", en: "T-shirt", lesson: "Lesson 4B" },
+      { hanzi: "短裤", pinyin: "duǎnkù", en: "shorts", lesson: "Lesson 4B" },
+      { hanzi: "衬衫", pinyin: "chènshān", en: "button-up shirt", lesson: "Lesson 4B" },
+      { hanzi: "长裤", pinyin: "chángkù", en: "pants", lesson: "Lesson 4B" },
+      { hanzi: "黄色", pinyin: "huángsè", en: "yellow", lesson: "Lesson 4B" },
+      { hanzi: "紫色", pinyin: "zǐsè", en: "purple", lesson: "Lesson 4B" },
+      { hanzi: "粉红色", pinyin: "fěnhóngsè", en: "pink", lesson: "Lesson 4B" },
+      { hanzi: "橙色", pinyin: "chéngsè", en: "orange", lesson: "Lesson 4B" },
+      { hanzi: "白色", pinyin: "báisè", en: "white", lesson: "Lesson 4B" },
+      { hanzi: "黑色", pinyin: "hēisè", en: "black", lesson: "Lesson 4B" },
+      { hanzi: "蓝色", pinyin: "lánsè", en: "blue", lesson: "Lesson 4B" },
+      { hanzi: "绿色", pinyin: "lǜsè", en: "green", lesson: "Lesson 4B" }
+    ];
+
+    const LESSON4_SENTENCES = [
+      { hanzi: "我喜欢穿黄色的裙子，你呢？", pinyin: "Wǒ xǐhuān chuān huángsè de qúnzi, nǐ ne?", en: "I like wearing a yellow skirt/dress, what about you?" },
+      { hanzi: "我喜欢穿紫色的。", pinyin: "Wǒ xǐhuān chuān zǐsè de.", en: "I like wearing a purple one." },
+      { hanzi: "你喜欢穿什么颜色的鞋子？", pinyin: "Nǐ xǐhuān chuān shénme yánsè de xiézi?", en: "What color shoes do you like to wear?" },
+      { hanzi: "我喜欢穿粉红色的鞋子，你呢？", pinyin: "Wǒ xǐhuān chuān fěnhóngsè de xiézi, nǐ ne?", en: "I like wearing pink shoes, what about you?" },
+      { hanzi: "我喜欢穿橙色的。", pinyin: "Wǒ xǐhuān chuān chéngsè de.", en: "I like wearing orange ones." },
+      { hanzi: "我喜欢穿白色的T恤和黑色的短裤，你呢？", pinyin: "Wǒ xǐhuān chuān báisè de T-xù hé hēisè de duǎnkù, nǐ ne?", en: "I like wearing a white T-shirt and black shorts, what about you?" },
+      { hanzi: "我喜欢穿蓝色的衬衫和绿色的长裤。", pinyin: "Wǒ xǐhuān chuān lánsè de chènshān hé lǜsè de chángkù.", en: "I like wearing a blue button-up shirt and green pants." }
+    ];
+
+    // --- PINYIN, TONES & STROKES LAB (拼音与笔画) ---
+    const TONE_VOWELS = [
+      { base: "a", tones: [{ s: "ā", t: 1, ex: "啊" }, { s: "á", t: 2, ex: "啊" }, { s: "ǎ", t: 3, ex: "啊" }, { s: "à", t: 4, ex: "啊" }] },
+      { base: "o", tones: [{ s: "ō", t: 1, ex: "喔" }, { s: "ó", t: 2, ex: "哦" }, { s: "ǒ", t: 3, ex: "嚄" }, { s: "ò", t: 4, ex: "哦" }] },
+      { base: "e", tones: [{ s: "ē", t: 1, ex: "阿" }, { s: "é", t: 2, ex: "鹅" }, { s: "ě", t: 3, ex: "恶" }, { s: "è", t: 4, ex: "饿" }] },
+      { base: "i", tones: [{ s: "ī", t: 1, ex: "一" }, { s: "í", t: 2, ex: "姨" }, { s: "ǐ", t: 3, ex: "椅" }, { s: "ì", t: 4, ex: "意" }] },
+      { base: "u", tones: [{ s: "ū", t: 1, ex: "乌" }, { s: "ú", t: 2, ex: "无" }, { s: "ǔ", t: 3, ex: "五" }, { s: "ù", t: 4, ex: "物" }] },
+      { base: "ü", tones: [{ s: "ǖ", t: 1, ex: "迂" }, { s: "ǘ", t: 2, ex: "鱼" }, { s: "ǚ", t: 3, ex: "雨" }, { s: "ǜ", t: 4, ex: "玉" }] }
+    ];
+
+    const BPMF_SYLLABLES = [
+      { initial: "b", combo: "b-ā → bā", syllable: "bā", tone: 1, speak: "八" },
+      { initial: "b", combo: "b-á → bá", syllable: "bá", tone: 2, speak: "拔" },
+      { initial: "b", combo: "b-ǎ → bǎ", syllable: "bǎ", tone: 3, speak: "把" },
+      { initial: "b", combo: "b-à → bà", syllable: "bà", tone: 4, speak: "爸" },
+      { initial: "b", combo: "b-ō → bō", syllable: "bō", tone: 1, speak: "波" },
+      { initial: "b", combo: "b-ó → bó", syllable: "bó", tone: 2, speak: "伯" },
+      { initial: "b", combo: "b-ǒ → bǒ", syllable: "bǒ", tone: 3, speak: "跛" },
+      { initial: "b", combo: "b-ò → bò", syllable: "bò", tone: 4, speak: "薄" },
+      { initial: "b", combo: "b-ī → bī", syllable: "bī", tone: 1, speak: "逼" },
+      { initial: "b", combo: "b-í → bí", syllable: "bí", tone: 2, speak: "鼻" },
+      { initial: "b", combo: "b-ǐ → bǐ", syllable: "bǐ", tone: 3, speak: "笔" },
+      { initial: "b", combo: "b-ì → bì", syllable: "bì", tone: 4, speak: "币" },
+      { initial: "b", combo: "b-ū → bū", syllable: "bū", tone: 1, speak: "逋" },
+      { initial: "b", combo: "b-ú → bú", syllable: "bú", tone: 2, speak: "醭" },
+      { initial: "b", combo: "b-ǔ → bǔ", syllable: "bǔ", tone: 3, speak: "补" },
+      { initial: "b", combo: "b-ù → bù", syllable: "bù", tone: 4, speak: "不" },
+
+      { initial: "p", combo: "p-ā → pā", syllable: "pā", tone: 1, speak: "趴" },
+      { initial: "p", combo: "p-á → pá", syllable: "pá", tone: 2, speak: "爬" },
+      { initial: "p", combo: "p-à → pà", syllable: "pà", tone: 4, speak: "怕" },
+      { initial: "p", combo: "p-ō → pō", syllable: "pō", tone: 1, speak: "坡" },
+      { initial: "p", combo: "p-ó → pó", syllable: "pó", tone: 2, speak: "婆" },
+      { initial: "p", combo: "p-ǒ → pǒ", syllable: "pǒ", tone: 3, speak: "叵" },
+      { initial: "p", combo: "p-ò → pò", syllable: "pò", tone: 4, speak: "破" },
+      { initial: "p", combo: "p-ī → pī", syllable: "pī", tone: 1, speak: "批" },
+      { initial: "p", combo: "p-í → pí", syllable: "pí", tone: 2, speak: "皮" },
+      { initial: "p", combo: "p-ǐ → pǐ", syllable: "pǐ", tone: 3, speak: "匹" },
+      { initial: "p", combo: "p-ì → pì", syllable: "pì", tone: 4, speak: "屁" },
+      { initial: "p", combo: "p-ū → pū", syllable: "pū", tone: 1, speak: "扑" },
+      { initial: "p", combo: "p-ú → pú", syllable: "pú", tone: 2, speak: "葡" },
+      { initial: "p", combo: "p-ǔ → pǔ", syllable: "pǔ", tone: 3, speak: "普" },
+      { initial: "p", combo: "p-ù → pù", syllable: "pù", tone: 4, speak: "瀑" },
+
+      { initial: "m", combo: "m-ā → mā", syllable: "mā", tone: 1, speak: "妈" },
+      { initial: "m", combo: "m-á → má", syllable: "má", tone: 2, speak: "麻" },
+      { initial: "m", combo: "m-ǎ → mǎ", syllable: "mǎ", tone: 3, speak: "马" },
+      { initial: "m", combo: "m-à → mà", syllable: "mà", tone: 4, speak: "骂" },
+      { initial: "m", combo: "m-ō → mō", syllable: "mō", tone: 1, speak: "摸" },
+      { initial: "m", combo: "m-ó → mó", syllable: "mó", tone: 2, speak: "磨" },
+      { initial: "m", combo: "m-ǒ → mǒ", syllable: "mǒ", tone: 3, speak: "抹" },
+      { initial: "m", combo: "m-ò → mò", syllable: "mò", tone: 4, speak: "墨" },
+      { initial: "m", combo: "m-e → me", syllable: "me", tone: 5, speak: "么" },
+      { initial: "m", combo: "m-ī → mī", syllable: "mī", tone: 1, speak: "眯" },
+      { initial: "m", combo: "m-í → mí", syllable: "mí", tone: 2, speak: "迷" },
+      { initial: "m", combo: "m-ǐ → mǐ", syllable: "mǐ", tone: 3, speak: "米" },
+      { initial: "m", combo: "m-ì → mì", syllable: "mì", tone: 4, speak: "蜜" },
+      { initial: "m", combo: "m-ú → mú", syllable: "mú", tone: 2, speak: "模" },
+      { initial: "m", combo: "m-ǔ → mǔ", syllable: "mǔ", tone: 3, speak: "母" },
+      { initial: "m", combo: "m-ù → mù", syllable: "mù", tone: 4, speak: "木" },
+
+      { initial: "f", combo: "f-ā → fā", syllable: "fā", tone: 1, speak: "发" },
+      { initial: "f", combo: "f-á → fá", syllable: "fá", tone: 2, speak: "罚" },
+      { initial: "f", combo: "f-ǎ → fǎ", syllable: "fǎ", tone: 3, speak: "法" },
+      { initial: "f", combo: "f-à → fà", syllable: "fà", tone: 4, speak: "发" },
+      { initial: "f", combo: "f-ó → fó", syllable: "fó", tone: 2, speak: "佛" },
+      { initial: "f", combo: "f-ū → fū", syllable: "fū", tone: 1, speak: "夫" },
+      { initial: "f", combo: "f-ú → fú", syllable: "fú", tone: 2, speak: "福" },
+      { initial: "f", combo: "f-ǔ → fǔ", syllable: "fǔ", tone: 3, speak: "府" },
+      { initial: "f", combo: "f-ù → fù", syllable: "fù", tone: 4, speak: "父" }
+    ];
+
+    const BASIC_STROKES = [
+      { id: "s1", set: "Set 1", name: "竖折", pinyin: "shù zhé", desc: "Vertical turn", path: "M 28 22 L 28 72 L 74 72", median: [[28, 22], [28, 72], [74, 72]] },
+      { id: "s2", set: "Set 1", name: "横折弯", pinyin: "héng zhé wān", desc: "Horizontal turn curve", path: "M 22 28 L 50 28 L 50 64 Q 50 74 62 74 L 78 74", median: [[22, 28], [50, 28], [50, 68], [62, 74], [78, 74]] },
+      { id: "s3", set: "Set 1", name: "横折钩", pinyin: "héng zhé gōu", desc: "Horizontal turn hook", path: "M 22 26 L 72 26 L 72 76 L 60 64", median: [[22, 26], [72, 26], [72, 76], [60, 64]] },
+      { id: "s4", set: "Set 1", name: "竖弯", pinyin: "shù wān", desc: "Vertical curve", path: "M 30 22 L 30 62 Q 30 74 44 74 L 74 74", median: [[30, 22], [30, 66], [44, 74], [74, 74]] },
+      { id: "s5", set: "Set 1", name: "横折", pinyin: "héng zhé", desc: "Horizontal turn", path: "M 24 28 L 72 28 L 72 74", median: [[24, 28], [72, 28], [72, 74]] },
+      { id: "s6", set: "Set 1", name: "竖弯钩", pinyin: "shù wān gōu", desc: "Vertical curve hook", path: "M 28 20 L 28 60 Q 28 74 44 74 L 74 74 L 74 60", median: [[28, 20], [28, 65], [44, 74], [74, 74], [74, 60]] },
+      { id: "s7", set: "Set 1", name: "横钩", pinyin: "héng gōu", desc: "Horizontal hook", path: "M 22 36 L 76 36 L 64 50", median: [[22, 36], [76, 36], [64, 50]] },
+
+      { id: "s8", set: "Set 2", name: "横撇", pinyin: "héng piě", desc: "Horizontal left-falling", path: "M 26 28 L 70 28 Q 56 56 26 78", median: [[26, 28], [70, 28], [50, 56], [26, 78]] },
+      { id: "s9", set: "Set 2", name: "弯钩", pinyin: "wān gōu", desc: "Curved hook", path: "M 42 22 Q 62 48 48 78 L 36 66", median: [[42, 22], [54, 50], [48, 78], [36, 66]] },
+      { id: "s10", set: "Set 2", name: "提", pinyin: "tí", desc: "Rising stroke", path: "M 24 68 L 76 34", median: [[24, 68], [76, 34]] },
+      { id: "s11", set: "Set 2", name: "卧钩", pinyin: "wò gōu", desc: "Reclining hook", path: "M 22 46 Q 42 76 74 68 L 66 54", median: [[22, 46], [46, 70], [74, 68], [66, 54]] },
+      { id: "s12", set: "Set 2", name: "撇折", pinyin: "piě zhé", desc: "Left-falling turn", path: "M 56 22 L 28 64 L 74 56", median: [[56, 22], [28, 64], [74, 56]] },
+      { id: "s13", set: "Set 2", name: "撇点", pinyin: "piě diǎn", desc: "Left-falling dot", path: "M 54 22 L 32 54 L 68 76", median: [[54, 22], [32, 54], [68, 76]] },
+      { id: "s14", set: "Set 2", name: "横折提", pinyin: "héng zhé tí", desc: "Horizontal turn rising", path: "M 24 32 L 50 32 L 50 74 L 74 56", median: [[24, 32], [50, 32], [50, 74], [74, 56]] }
+    ];
+
+    function renderStrokeSvg(strokeObj, size = 76) {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-label="${strokeObj.name}">
+          <line x1="50" y1="6" x2="50" y2="94" stroke="#fde68a" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="6" y1="50" x2="94" y2="50" stroke="#fde68a" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <path d="${strokeObj.path}" fill="none" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `;
+    }
+
+    const ALL_FLASHCARDS = [
+      ...LESSON1_VOCAB,
+      ...LESSON2_VOCAB,
+      ...LESSON3_VOCAB,
+      ...LESSON4_VOCAB
+    ];
+
+    // --- WRITING PRACTICE MEMORY SETS (田字格) ---
+    const WRITING_DECKS = {
+      lesson1: {
+        title: "Lesson 1 • 第一课",
+        subtitle: "Physical Features & Numbers 1–10",
+        items: [
+          { text: "头", pinyin: "tóu", en: "head" },
+          { text: "头发", pinyin: "tóufa", en: "hair" },
+          { text: "手", pinyin: "shǒu", en: "hand" },
+          { text: "大", pinyin: "dà", en: "big" },
+          { text: "小", pinyin: "xiǎo", en: "small" },
+          { text: "长", pinyin: "cháng", en: "long" },
+          { text: "一", pinyin: "yī", en: "1 (one)" },
+          { text: "二", pinyin: "èr", en: "2 (two)" },
+          { text: "三", pinyin: "sān", en: "3 (three)" },
+          { text: "四", pinyin: "sì", en: "4 (four)" },
+          { text: "五", pinyin: "wǔ", en: "5 (five)" },
+          { text: "六", pinyin: "liù", en: "6 (six)" },
+          { text: "七", pinyin: "qī", en: "7 (seven)" },
+          { text: "八", pinyin: "bā", en: "8 (eight)" },
+          { text: "九", pinyin: "jiǔ", en: "9 (nine)" },
+          { text: "十", pinyin: "shí", en: "10 (ten)" }
+        ]
+      },
+      lesson2: {
+        title: "Lesson 2 • 第二课",
+        subtitle: "Time Words & Transportation",
+        items: [
+          { text: "每天", pinyin: "měitiān", en: "every day" },
+          { text: "今天", pinyin: "jīntiān", en: "today" },
+          { text: "早上", pinyin: "zǎoshang", en: "morning" },
+          { text: "中午", pinyin: "zhōngwǔ", en: "noon" },
+          { text: "下午", pinyin: "xiàwǔ", en: "afternoon" },
+          { text: "晚上", pinyin: "wǎnshang", en: "evening / night" },
+          { text: "我", pinyin: "wǒ", en: "I / me" },
+          { text: "坐", pinyin: "zuò", en: "to sit / take transport" },
+          { text: "骑", pinyin: "qí", en: "to ride (bicycle)" },
+          { text: "出租车", pinyin: "chūzūchē", en: "taxi" },
+          { text: "公交车", pinyin: "gōngjiāochē", en: "bus" },
+          { text: "电车", pinyin: "diànchē", en: "tram" },
+          { text: "自行车", pinyin: "zìxíngchē", en: "bicycle" }
+        ]
+      },
+      lesson3: {
+        title: "Lesson 3–4A • 第三-四课",
+        subtitle: "Family Members & Roles",
+        items: [
+          { text: "爷爷", pinyin: "yéye", en: "paternal grandpa" },
+          { text: "奶奶", pinyin: "nǎinai", en: "paternal grandma" },
+          { text: "爸爸", pinyin: "bàba", en: "dad" },
+          { text: "妈妈", pinyin: "māma", en: "mom" },
+          { text: "哥哥", pinyin: "gēge", en: "older brother" },
+          { text: "姐姐", pinyin: "jiějie", en: "older sister" },
+          { text: "妹妹", pinyin: "mèimei", en: "younger sister" },
+          { text: "弟弟", pinyin: "dìdi", en: "younger brother" },
+          { text: "老师", pinyin: "lǎoshī", en: "teacher" },
+          { text: "学生", pinyin: "xuéshēng", en: "student" }
+        ]
+      },
+      strokes: {
+        title: "Basic Strokes • 笔画",
+        subtitle: "14 Required Worksheet Strokes",
+        items: BASIC_STROKES.map(st => ({
+          text: st.name,
+          pinyin: st.pinyin,
+          en: `${st.desc} (${st.set})`,
+          strokeObj: st
+        }))
+      },
+      myname: {
+        title: "My Name & Class • 我的名字",
+        subtitle: "Student Name & Class Number Practice",
+        items: [
+          { text: "林玉美", pinyin: "Lín Yùměi", en: "Student Chinese Name" },
+          { text: "林", pinyin: "Lín", en: "Surname Lin" },
+          { text: "玉", pinyin: "Yù", en: "Jade (given name)" },
+          { text: "美", pinyin: "Měi", en: "Beautiful (given name)" },
+          { text: "甲一", pinyin: "Jiǎ Yī", en: "Class Number (甲一)" }
+        ]
+      }
+    };
+
+    /* ==========================================================================
+       2. STROKE ORDER VECTOR DATA ENGINE (jsDelivr hanzi-writer-data + Offline)
+       ========================================================================== */
+    const STROKE_DATA_CACHE = {};
+
+    // Built-in offline fallback stroke medians (normalized 0..100 coordinates)
+    const OFFLINE_STROKE_MEDIANS = {
+      "一": [[[14, 50], [86, 50]]],
+      "二": [[[24, 34], [76, 34]], [[14, 68], [86, 68]]],
+      "三": [[[24, 24], [76, 24]], [[28, 50], [72, 50]], [[14, 76], [86, 76]]],
+      "四": [[[20, 26], [24, 76]], [[22, 26], [80, 26], [76, 76]], [[42, 26], [40, 52], [30, 62]], [[58, 26], [58, 54], [70, 56]], [[24, 74], [76, 74]]],
+      "五": [[[24, 22], [76, 22]], [[48, 22], [42, 76]], [[26, 48], [68, 48], [66, 76]], [[14, 76], [86, 76]]],
+      "六": [[[46, 16], [52, 28]], [[16, 36], [84, 36]], [[38, 48], [20, 78]], [[62, 48], [82, 78]]],
+      "七": [[[16, 46], [84, 36]], [[42, 18], [42, 68], [52, 78], [82, 78], [82, 62]]],
+      "八": [[[38, 32], [18, 76]], [[54, 24], [84, 76]]],
+      "九": [[[46, 18], [40, 54], [20, 80]], [[24, 42], [66, 36], [62, 70], [70, 80], [86, 80], [86, 66]]],
+      "十": [[[14, 48], [86, 48]], [[50, 14], [50, 88]]],
+      "大": [[[16, 42], [84, 42]], [[50, 14], [46, 52], [18, 84]], [[50, 48], [84, 84]]],
+      "小": [[[50, 16], [50, 82], [40, 72]], [[32, 38], [18, 64]], [[68, 38], [84, 64]]],
+      "长": [[[68, 18], [32, 36]], [[32, 16], [32, 84], [52, 70]], [[16, 48], [84, 48]], [[44, 48], [84, 82]]],
+      "头": [[[34, 22], [44, 34]], [[26, 40], [38, 50]], [[14, 62], [86, 56]], [[56, 14], [52, 58], [18, 86]], [[54, 64], [84, 86]]],
+      "手": [[[68, 16], [28, 26]], [[22, 40], [76, 36]], [[14, 56], [86, 52]], [[50, 24], [50, 86], [38, 76]]],
+      "我": [[[38, 18], [18, 28]], [[14, 42], [84, 36]], [[32, 24], [32, 86], [22, 76]], [[14, 62], [44, 50]], [[54, 14], [64, 62], [82, 84], [86, 68]], [[76, 46], [50, 76]], [[68, 20], [78, 28]]],
+      "坐": [[[34, 24], [18, 52]], [[28, 38], [42, 52]], [[68, 24], [54, 52]], [[64, 38], [80, 52]], [[50, 14], [50, 82]], [[24, 64], [76, 64]], [[14, 82], [86, 82]]],
+      "爸": [[[38, 16], [20, 36]], [[60, 16], [80, 34]], [[30, 32], [68, 48]], [[66, 28], [32, 48]], [[26, 56], [74, 56], [72, 72]], [[50, 56], [50, 72]], [[26, 72], [72, 72]], [[26, 56], [26, 78], [38, 86], [78, 86], [82, 74]]],
+      "妈": [[[32, 20], [22, 58], [42, 72]], [[40, 36], [28, 76], [16, 84]], [[14, 48], [44, 42]], [[52, 24], [78, 24], [74, 46]], [[54, 24], [52, 56], [84, 56], [80, 84], [68, 76]], [[46, 68], [86, 66]]],
+      "林": [[[14, 38], [44, 38]], [[30, 16], [30, 86]], [[30, 38], [14, 72]], [[30, 46], [44, 62]], [[52, 38], [86, 38]], [[68, 14], [68, 88]], [[68, 38], [48, 76]], [[68, 42], [88, 78]]],
+      "玉": [[[24, 24], [76, 24]], [[26, 50], [74, 50]], [[50, 24], [50, 80]], [[16, 80], [84, 80]], [[64, 60], [74, 70]]],
+      "美": [[[36, 14], [44, 24]], [[64, 14], [56, 24]], [[24, 28], [76, 28]], [[50, 28], [50, 54]], [[28, 42], [72, 42]], [[18, 54], [82, 54]], [[16, 68], [84, 68]], [[50, 56], [44, 74], [20, 88]], [[52, 68], [82, 88]]],
+      "甲": [[[22, 22], [26, 62]], [[24, 22], [78, 22], [74, 62]], [[25, 42], [76, 42]], [[26, 60], [74, 60]], [[50, 22], [50, 88]]],
+      "车": [[[24, 26], [76, 26]], [[42, 14], [24, 48], [74, 48]], [[16, 66], [84, 66]], [[52, 32], [52, 88]]]
+    };
+
+    function convertHanziWriterMedian(medianArr) {
+      // HanziWriter coordinates: x in [0, 1024], y in [-124, 900] (top=900, bottom=-124)
+      return medianArr.map(([x, y]) => [
+        Math.max(4, Math.min(96, +(x / 10.24).toFixed(1))),
+        Math.max(4, Math.min(96, +((900 - y) / 10.24).toFixed(1)))
+      ]);
+    }
+
+    function medianPointsToSvgPath(pts) {
+      if (!pts || pts.length === 0) return "";
+      if (pts.length === 1) {
+        return `M ${pts[0][0]} ${pts[0][1]} L ${pts[0][0] + 0.5} ${pts[0][1] + 0.5}`;
+      }
+      let d = `M ${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 1; i < pts.length; i++) {
+        d += ` L ${pts[i][0]} ${pts[i][1]}`;
+      }
+      return d;
+    }
+
+    async function ensureCharacterStrokeData(char, strokeObj) {
+      if (strokeObj) {
+        return {
+          strokes: [strokeObj.path],
+          medians: [strokeObj.median],
+          isHanziWriter: false
+        };
+      }
+      if (!char) return null;
+      if (STROKE_DATA_CACHE[char]) {
+        return STROKE_DATA_CACHE[char];
+      }
+
+      try {
+        const url = `https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encodeURIComponent(char)}.json`;
+        const resp = await fetch(url);
+        if (resp.ok) {
+          const json = await resp.json();
+          if (json && Array.isArray(json.strokes) && Array.isArray(json.medians)) {
+            const parsed = {
+              strokes: json.strokes,
+              medians: json.medians.map(convertHanziWriterMedian),
+              isHanziWriter: true
+            };
+            STROKE_DATA_CACHE[char] = parsed;
+            return parsed;
+          }
+        }
+      } catch (err) {}
+
+      // Offline fallback if CDN unreachable
+      const fallbackMedians = OFFLINE_STROKE_MEDIANS[char];
+      if (fallbackMedians) {
+        const parsed = {
+          strokes: fallbackMedians.map(medianPointsToSvgPath),
+          medians: fallbackMedians,
+          isHanziWriter: false
+        };
+        STROKE_DATA_CACHE[char] = parsed;
+        return parsed;
+      }
+
+      return null;
+    }
+
+    /* ==========================================================================
+       3. MULTI-LAYER TTS AUDIO & SPEECH RECOGNITION ENGINE
+       ========================================================================== */
+    let cachedZhVoice = null;
+    let activeAudioEl = null;
+    let activeRecognition = null;
+    let isListeningMic = false;
+    let audioUnlocked = false;
+
+    function unlockAudioOnce() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          if (ctx.state === "suspended") ctx.resume();
+        }
+        if ("speechSynthesis" in window) {
+          resolveChineseVoice();
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener("pointerdown", unlockAudioOnce, { once: true });
+
+    function resolveChineseVoice() {
+      try {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        cachedZhVoice =
+          voices.find(v => /^zh[-_]CN$/i.test(v.lang)) ||
+          voices.find(v => /^zh[-_]TW$/i.test(v.lang)) ||
+          voices.find(v => /^(zh|cmn)/i.test(v.lang)) ||
+          voices.find(v => /Chinese|Mandarin|普通话|中文/i.test(v.name)) ||
+          null;
+        return cachedZhVoice;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    try {
+      if ("speechSynthesis" in window) {
+        resolveChineseVoice();
+        window.speechSynthesis.onvoiceschanged = resolveChineseVoice;
+      }
+    } catch (err) {}
+
+    function playChime(type) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        if (ctx.state === "suspended") ctx.resume();
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+        if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        } else if (type === "wrong") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.linearRampToValueAtTime(160, now + 0.22);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(480, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        }
+      } catch (err) {}
+    }
+
+    function playToneContourChime(toneNumber) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        if (ctx.state === "suspended") ctx.resume();
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+        if (toneNumber === 1) {
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.linearRampToValueAtTime(340, now + 0.32);
+        } else if (toneNumber === 2) {
+          osc.frequency.setValueAtTime(230, now);
+          osc.frequency.linearRampToValueAtTime(340, now + 0.32);
+        } else if (toneNumber === 3) {
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.16);
+          osc.frequency.linearRampToValueAtTime(270, now + 0.32);
+        } else if (toneNumber === 4) {
+          osc.frequency.setValueAtTime(350, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.32);
+        } else {
+          osc.frequency.setValueAtTime(250, now);
+        }
+
+        osc.start(now);
+        osc.stop(now + 0.35);
+      } catch (e) {}
+    }
+
+    function playOnlineTTSFallback(text, rate) {
+      const encoded = encodeURIComponent(text.trim());
+      const endpoints = [
+        `https://translate.google.com/translate_tts?ie=UTF-8&tl=zh-CN&client=tw-ob&q=${encoded}`,
+        `https://dict.youdao.com/dictvoice?audio=${encoded}&type=2`
+      ];
+
+      function tryEndpoint(idx) {
+        if (idx >= endpoints.length) return;
+        try {
+          if (activeAudioEl) {
+            activeAudioEl.pause();
+            activeAudioEl = null;
+          }
+          const audio = new Audio(endpoints[idx]);
+          audio.playbackRate = rate < 0.85 ? 0.72 : 1.0;
+          activeAudioEl = audio;
+          audio.onerror = () => tryEndpoint(idx + 1);
+          const p = audio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => tryEndpoint(idx + 1));
+          }
+        } catch (err) {
+          tryEndpoint(idx + 1);
+        }
+      }
+
+      tryEndpoint(0);
+    }
+
+    function speakChinese(text, rate = 1.0, toneHint = 0) {
+      if (!text) return;
+      unlockAudioOnce();
+      stopMicRecognition();
+      if (toneHint > 0) {
+        playToneContourChime(toneHint);
+      } else {
+        playChime("tap");
+      }
+
+      const icon = document.getElementById("sound-icon");
+      if (icon) {
+        icon.textContent = "🗣️";
+        setTimeout(() => {
+          if (icon) icon.textContent = "🔊";
+        }, 650);
+      }
+
+      try {
+        const voice = resolveChineseVoice();
+        if ("speechSynthesis" in window && voice) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = voice.lang || "zh-CN";
+          utter.voice = voice;
+          utter.rate = rate;
+          utter.pitch = 1.04;
+
+          let started = false;
+          utter.onstart = () => { started = true; };
+          utter.onerror = () => { playOnlineTTSFallback(text, rate); };
+
+          window.speechSynthesis.speak(utter);
+
+          setTimeout(() => {
+            try {
+              if (!started && !window.speechSynthesis.speaking) {
+                playOnlineTTSFallback(text, rate);
+              }
+            } catch (e) {}
+          }, 300);
+          return;
+        }
+      } catch (err) {}
+
+      playOnlineTTSFallback(text, rate);
+    }
+
+    function testAudioSystem() {
+      speakChinese("你好！我们一起学中文吧！", 1.0);
+    }
+
+    function stopMicRecognition() {
+      isListeningMic = false;
+      try {
+        if (activeRecognition) {
+          activeRecognition.abort();
+          activeRecognition = null;
+        }
+      } catch (e) {}
+    }
+
+    function normalizeMandarin(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[\s，。！？、,.!?“”"‘’'（）()\-/]/g, "")
+        .replace(/t-xù/g, "t恤");
+    }
+
+    function evaluateSpeechMatch(spoken, target) {
+      const a = normalizeMandarin(spoken);
+      const b = normalizeMandarin(target);
+      if (!a || !b) return { score: 0, passed: false };
+      if (a === b || a.includes(b) || b.includes(a)) {
+        return { score: 100, passed: true };
+      }
+      const targetChars = Array.from(b);
+      let hits = 0;
+      targetChars.forEach(ch => {
+        if (a.includes(ch)) hits++;
+      });
+      const ratio = Math.round((hits / targetChars.length) * 100);
+      return { score: ratio, passed: ratio >= 70 };
+    }
+
+    function toggleMicrophone() {
+      const q = state.questions[state.index];
+      if (!q || q.type !== "speaking" || state.checked) return;
+
+      if (isListeningMic) {
+        stopMicRecognition();
+        renderStage();
+        return;
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        state.speechError = "Speech recognition isn't supported in this browser. Tap Listen and use Self-Check below!";
+        renderStage();
+        return;
+      }
+
+      try {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        if (activeAudioEl) activeAudioEl.pause();
+      } catch (e) {}
+
+      try {
+        const rec = new SpeechRec();
+        rec.lang = "zh-CN";
+        rec.interimResults = true;
+        rec.maxAlternatives = 3;
+
+        activeRecognition = rec;
+        isListeningMic = true;
+        state.speechError = "";
+        state.spokenTranscript = "";
+        renderStage();
+
+        rec.onresult = (event) => {
+          let bestTranscript = "";
+          let bestEval = { score: 0, passed: false };
+
+          for (let i = 0; i < event.results.length; i++) {
+            const res = event.results[i];
+            for (let alt = 0; alt < res.length; alt++) {
+              const candidate = res[alt].transcript;
+              const ev = evaluateSpeechMatch(candidate, q.targetHanzi);
+              if (ev.score >= bestEval.score) {
+                bestEval = ev;
+                bestTranscript = candidate;
+              }
+            }
+          }
+
+          state.spokenTranscript = bestTranscript;
+          state.speechEval = bestEval;
+
+          const lastRes = event.results[event.results.length - 1];
+          if (lastRes && lastRes.isFinal) {
+            isListeningMic = false;
+            renderStage();
+            if (bestEval.passed) {
+              showResult(true, `You said: "${bestTranscript}" (${bestEval.score}% match)`);
+            } else {
+              state.speechError = `Heard "${bestTranscript}". Try speaking clearly again, or use Self-Check below!`;
+              renderStage();
+            }
+          } else {
+            renderStage();
+          }
+        };
+
+        rec.onerror = (event) => {
+          isListeningMic = false;
+          if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+            state.speechError = "Microphone blocked by browser/preview. Tap Listen and use Self-Check below!";
+          } else if (event.error === "no-speech") {
+            state.speechError = "No voice detected. Tap the mic and speak closer!";
+          } else {
+            state.speechError = "Mic unavailable (" + event.error + "). Use Self-Check below!";
+          }
+          renderStage();
+        };
+
+        rec.onend = () => {
+          if (isListeningMic) {
+            isListeningMic = false;
+            renderStage();
+          }
+        };
+
+        rec.start();
+      } catch (err) {
+        isListeningMic = false;
+        state.speechError = "Could not start microphone. Use Listen + Self-Check below!";
+        renderStage();
+      }
+    }
+
+    function completeSpeakingSelfCheck() {
+      const q = state.questions[state.index];
+      if (!q || state.checked) return;
+      stopMicRecognition();
+      showResult(true, `Spoken aloud: ${q.targetHanzi} (${q.targetPinyin})`);
+    }
+
+    /* ==========================================================================
+       4. QUESTION BANKS FOR ALL 5 CURRICULUM MODULES (ZERO PICTURE CLUES)
+       ========================================================================== */
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getLesson1Questions() {
+      return [
+        {
+          type: "zh_to_en",
+          badge: "Lesson 1 • Chinese → English",
+          promptEn: "What does this phrase mean in English?",
+          hanzi: "大大的眼睛",
+          pinyin: "dàdà de yǎnjing",
+          options: [
+            { id: "a", text: "big eyes", correct: true },
+            { id: "b", text: "small nose", correct: false },
+            { id: "c", text: "long hair", correct: false },
+            { id: "d", text: "big mouth", correct: false }
+          ]
+        },
+        {
+          type: "zh_to_en",
+          badge: "Lesson 1 • Chinese → English",
+          promptEn: "Translate this phrase into English:",
+          hanzi: "长长的头发",
+          pinyin: "chángcháng de tóufa",
+          options: [
+            { id: "a", text: "short hair", correct: false },
+            { id: "b", text: "long hair", correct: true },
+            { id: "c", text: "small ears", correct: false },
+            { id: "d", text: "big hands", correct: false }
+          ]
+        },
+        {
+          type: "en_to_zh",
+          badge: "Lesson 1 • English → Chinese",
+          promptEn: "Select the Mandarin for: \"small nose\"",
+          options: [
+            { id: "a", hanzi: "大大的嘴巴", pinyin: "dàdà de zuǐba", correct: false },
+            { id: "b", hanzi: "小小的鼻子", pinyin: "xiǎoxiǎo de bízi", correct: true },
+            { id: "c", hanzi: "长长的耳朵", pinyin: "chángcháng de ěrduo", correct: false },
+            { id: "d", hanzi: "短短的头发", pinyin: "duǎnduǎn de tóufa", correct: false }
+          ]
+        },
+        {
+          type: "en_to_zh",
+          badge: "Lesson 1 • Numbers 1–10",
+          promptEn: "Which Chinese character is the number \"7\"?",
+          options: [
+            { id: "a", hanzi: "六", pinyin: "liù", correct: false },
+            { id: "b", hanzi: "八", pinyin: "bā", correct: false },
+            { id: "c", hanzi: "七", pinyin: "qī", correct: true },
+            { id: "d", hanzi: "九", pinyin: "jiǔ", correct: false }
+          ]
+        },
+        {
+          type: "word_bank",
+          badge: "Lesson 1 • Word Bank",
+          promptEn: "I have big eyes.",
+          targetHanzi: "我有大大的眼睛",
+          tiles: [
+            { hanzi: "我", pinyin: "wǒ" },
+            { hanzi: "有", pinyin: "yǒu" },
+            { hanzi: "大大", pinyin: "dàdà" },
+            { hanzi: "的", pinyin: "de" },
+            { hanzi: "眼睛", pinyin: "yǎnjing" }
+          ],
+          distractors: [
+            { hanzi: "小小", pinyin: "xiǎoxiǎo" },
+            { hanzi: "鼻子", pinyin: "bízi" }
+          ]
+        },
+        {
+          type: "listening",
+          badge: "Lesson 1 • Listening",
+          promptEn: "Tap the speaker and choose the sentence you hear:",
+          audioHanzi: "我有长长的头发",
+          options: [
+            { id: "a", text: "I have big eyes.", correct: false },
+            { id: "b", text: "I have long hair.", correct: true },
+            { id: "c", text: "I have a small nose.", correct: false }
+          ]
+        },
+        {
+          type: "matching",
+          badge: "Lesson 1 • Matching Pairs",
+          promptEn: "Match each Chinese body part to its English meaning:",
+          pairs: [
+            { id: "p1", hanzi: "眼睛", pinyin: "yǎnjing", en: "eyes" },
+            { id: "p2", hanzi: "鼻子", pinyin: "bízi", en: "nose" },
+            { id: "p3", hanzi: "嘴巴", pinyin: "zuǐba", en: "mouth" },
+            { id: "p4", hanzi: "耳朵", pinyin: "ěrduo", en: "ears" }
+          ]
+        },
+        {
+          type: "matching",
+          badge: "Lesson 1 • Numbers 1–10",
+          promptEn: "Match each Chinese number to its digit:",
+          pairs: [
+            { id: "n1", hanzi: "三", pinyin: "sān", en: "3" },
+            { id: "n2", hanzi: "五", pinyin: "wǔ", en: "5" },
+            { id: "n3", hanzi: "八", pinyin: "bā", en: "8" },
+            { id: "n4", hanzi: "十", pinyin: "shí", en: "10" }
+          ]
+        },
+        {
+          type: "speaking",
+          badge: "Lesson 1 • Speaking Challenge",
+          promptEn: "Say \"I have big eyes\" in Mandarin:",
+          targetHanzi: "我有大大的眼睛",
+          targetPinyin: "wǒ yǒu dàdà de yǎnjing",
+          targetEn: "I have big eyes."
+        },
+        {
+          type: "speaking",
+          badge: "Lesson 1 • Speaking Challenge",
+          promptEn: "Say \"I have long hair\" in Mandarin:",
+          targetHanzi: "我有长长的头发",
+          targetPinyin: "wǒ yǒu chángcháng de tóufa",
+          targetEn: "I have long hair."
+        }
+      ];
+    }
+
+    function getLesson2Questions() {
+      return [
+        {
+          type: "zh_to_en",
+          badge: "Lesson 2 • Chinese → English",
+          promptEn: "What does this sentence mean in English?",
+          hanzi: "今天早上，我坐电车去学校。",
+          pinyin: "Jīntiān zǎoshang, wǒ zuò diànchē qù xuéxiào.",
+          options: [
+            { id: "a", text: "This morning, I took the tram to school.", correct: true },
+            { id: "b", text: "In the afternoon, I take the bus home.", correct: false },
+            { id: "c", text: "Dad took an airplane to China.", correct: false },
+            { id: "d", text: "Mom takes the tram to the mall every day.", correct: false }
+          ]
+        },
+        {
+          type: "zh_to_en",
+          badge: "Lesson 2 • Chinese → English",
+          promptEn: "Translate this sentence into English:",
+          hanzi: "爸爸坐飞机去中国了。",
+          pinyin: "Bàba zuò fēijī qù Zhōngguó le.",
+          options: [
+            { id: "a", text: "Older brother took a train to Chinatown.", correct: false },
+            { id: "b", text: "Dad took an airplane to China.", correct: true },
+            { id: "c", text: "I ride a bicycle to school every morning.", correct: false },
+            { id: "d", text: "Mom and I take a taxi to church.", correct: false }
+          ]
+        },
+        {
+          type: "en_to_zh",
+          badge: "Lesson 2 • English → Chinese",
+          promptEn: "Select the Mandarin for: \"In the afternoon, I take the bus home.\"",
+          options: [
+            { id: "a", hanzi: "下午，我坐公交车回家。", pinyin: "Xiàwǔ, wǒ zuò gōngjiāochē huí jiā.", correct: true },
+            { id: "b", hanzi: "晚上，我和妈妈坐出租车去教会。", pinyin: "Wǎnshang, wǒ hé māma zuò chūzūchē qù jiàohuì.", correct: false },
+            { id: "c", hanzi: "哥哥坐火车去中国城了。", pinyin: "Gēge zuò huǒchē qù Zhōngguóchéng le.", correct: false },
+            { id: "d", hanzi: "我喜欢每天骑自行车。", pinyin: "Wǒ xǐhuān měitiān qí zìxíngchē.", correct: false }
+          ]
+        },
+        {
+          type: "en_to_zh",
+          badge: "Lesson 2 • English → Chinese",
+          promptEn: "Which verb do we use with 自行车 (bicycle)?",
+          options: [
+            { id: "a", hanzi: "坐", pinyin: "zuò", correct: false },
+            { id: "b", hanzi: "骑", pinyin: "qí", correct: true },
+            { id: "c", hanzi: "穿", pinyin: "chuān", correct: false },
+            { id: "d", hanzi: "有", pinyin: "yǒu", correct: false }
+          ]
+        },
+        {
+          type: "word_bank",
+          badge: "Lesson 2 • Word Bank",
+          promptEn: "I ride a bicycle to school every morning.",
+          targetHanzi: "我每天早上骑自行车去上学",
+          tiles: [
+            { hanzi: "我", pinyin: "wǒ" },
+            { hanzi: "每天", pinyin: "měitiān" },
+            { hanzi: "早上", pinyin: "zǎoshang" },
+            { hanzi: "骑", pinyin: "qí" },
+            { hanzi: "自行车", pinyin: "zìxíngchē" },
+            { hanzi: "去", pinyin: "qù" },
+            { hanzi: "上学", pinyin: "shàngxué" }
+          ],
+          distractors: [
+            { hanzi: "坐", pinyin: "zuò" },
+            { hanzi: "电车", pinyin: "diànchē" }
+          ]
+        },
+        {
+          type: "word_bank",
+          badge: "Lesson 2 • Word Bank",
+          promptEn: "Mom takes the tram to the mall every day.",
+          targetHanzi: "妈妈每天坐电车去商场",
+          tiles: [
+            { hanzi: "妈妈", pinyin: "māma" },
+            { hanzi: "每天", pinyin: "měitiān" },
+            { hanzi: "坐", pinyin: "zuò" },
+            { hanzi: "电车", pinyin: "diànchē" },
+            { hanzi: "去", pinyin: "qù" },
+            { hanzi: "商场", pinyin: "shāngchǎng" }
+          ],
+          distractors: [
+            { hanzi: "医院", pinyin: "yīyuàn" },
+            { hanzi: "火车", pinyin: "huǒchē" }
+          ]
+        },
+        {
+          type: "listening",
+          badge: "Lesson 2 • Listening",
+          promptEn: "Listen to the Mandarin sentence and choose its English translation:",
+          audioHanzi: "哥哥坐火车去中国城了。",
+          options: [
+            { id: "a", text: "Dad took an airplane to China.", correct: false },
+            { id: "b", text: "Older brother took a train to Chinatown.", correct: true },
+            { id: "c", text: "Our community has a school, church, mall, and hospital.", correct: false }
+          ]
+        },
+        {
+          type: "matching",
+          badge: "Lesson 2 • Community Places",
+          promptEn: "Match each community place to its English meaning:",
+          pairs: [
+            { id: "c1", hanzi: "学校", pinyin: "xuéxiào", en: "school" },
+            { id: "c2", hanzi: "教会", pinyin: "jiàohuì", en: "church" },
+            { id: "c3", hanzi: "医院", pinyin: "yīyuàn", en: "hospital" },
+            { id: "c4", hanzi: "商场", pinyin: "shāngchǎng", en: "shopping mall" }
+          ]
+        },
+        {
+          type: "matching",
+          badge: "Lesson 2 • Transportation",
+          promptEn: "Match each vehicle to its English meaning:",
+          pairs: [
+            { id: "v1", hanzi: "出租车", pinyin: "chūzūchē", en: "taxi" },
+            { id: "v2", hanzi: "公交车", pinyin: "gōngjiāochē", en: "bus" },
+            { id: "v3", hanzi: "火车", pinyin: "huǒchē", en: "train" },
+            { id: "v4", hanzi: "飞机", pinyin: "fēijī", en: "airplane" }
+          ]
+        },
+        {
+          type: "speaking",
+          badge: "Lesson 2 • Speaking Challenge",
+          promptEn: "Say \"This morning, I took the tram to school\" in Mandarin:",
+          targetHanzi: "今天早上我坐电车去学校",
+          targetPinyin: "jīntiān zǎoshang wǒ zuò diànchē qù xuéxiào",
+          targetEn: "This morning, I took the tram to school."
+        },
+        {
+          type: "speaking",
+          badge: "Lesson 2 • Speaking Challenge",
+          promptEn: "Say \"I like riding a bicycle every day\" in Mandarin:",
+          targetHanzi: "我喜欢每天骑自行车",
+          targetPinyin: "wǒ xǐhuān měitiān qí zìxíngchē",
+          targetEn: "I like riding a bicycle every day."
+        }
+      ];
+    }
+
+    function getLesson3Questions() {
+      return [
+        {
+          type: "zh_to_en",
+          badge: "Lesson 3–4A • Chinese → English",
+          promptEn: "What does this question ask?",
+          hanzi: "你家有几口人？",
+          pinyin: "Nǐ jiā yǒu jǐ kǒu rén?",
+          options: [
+            { id: "a", text: "How many people are in your family?", correct: true },
+            { id: "b", text: "Do you have siblings?", correct: false },
+            { id: "c", text: "What job does your dad do?", correct: false },
+            { id: "d", text: "Does your mom work?", correct: false }
+          ]
+        },
+        {
+          type: "zh_to_en",
+          badge: "Lesson 3–4A • Chinese → English",
+          promptEn: "Translate this sentence into English:",
+          hanzi: "我爸爸是经理，我妈妈不工作。",
+          pinyin: "Wǒ bàba shì jīnglǐ, wǒ māma bù gōngzuò.",
+          options: [
+            { id: "a", text: "My dad is a businessperson, my mom is a teacher.", correct: false },
+            { id: "b", text: "My dad is a manager, my mom doesn't work.", correct: true },
+            { id: "c", text: "My grandpa is a doctor and very busy.", correct: false },
+            { id: "d", text: "My older brother is a lawyer.", correct: false }
+          ]
+        },
+        {
+          type: "en_to_zh",
+          badge: "Lesson 3–4A • Numbers 17–80",
+          promptEn: "Select the Mandarin for the number \"70\":",
+          options: [
+            { id: "a", hanzi: "十七", pinyin: "shíqī", correct: false },
+            { id: "b", hanzi: "七十", pinyin: "qīshí", correct: true },
+            { id: "c", hanzi: "六十", pinyin: "liùshí", correct: false },
+            { id: "d", hanzi: "八十", pinyin: "bāshí", correct: false }
+          ]
+        },
+        {
+          type: "en_to_zh",
+          badge: "Lesson 3–4A • Grammar Particle",
+          promptEn: "Which particle turns a statement into a Yes/No question (e.g., 你妈妈工作___？)?",
+          options: [
+            { id: "a", hanzi: "吗", pinyin: "ma", correct: true },
+            { id: "b", hanzi: "呢", pinyin: "ne", correct: false },
+            { id: "c", hanzi: "和", pinyin: "hé", correct: false },
+            { id: "d", hanzi: "都", pinyin: "dōu", correct: false }
+          ]
+        },
+        {
+          type: "word_bank",
+          badge: "Lesson 3–4A • Word Bank",
+          promptEn: "Do you have siblings?",
+          targetHanzi: "你有兄弟姐妹吗",
+          tiles: [
+            { hanzi: "你", pinyin: "nǐ" },
+            { hanzi: "有", pinyin: "yǒu" },
+            { hanzi: "兄弟姐妹", pinyin: "xiōngdì jiěmèi" },
+            { hanzi: "吗", pinyin: "ma" }
+          ],
+          distractors: [
+            { hanzi: "呢", pinyin: "ne" },
+            { hanzi: "工作", pinyin: "gōngzuò" }
+          ]
+        },
+        {
+          type: "dialogue",
+          badge: "Lesson 3–4A • Grammar Q&A",
+          promptEn: "Complete the follow-up question using the right particle:",
+          speakerA: {
+            hanzi: "我爸爸是商人，我妈妈是老师。",
+            pinyin: "Wǒ bàba shì shāngrén, wǒ māma shì lǎoshī.",
+            en: "My dad is a businessperson, my mom is a teacher."
+          },
+          beforeHanzi: "你爸爸妈妈",
+          afterHanzi: "？",
+          targetEn: "Target: \"What about your parents?\"",
+          choices: [
+            { id: "g1", hanzi: "呢", pinyin: "ne", correct: true },
+            { id: "g2", hanzi: "吗", pinyin: "ma", correct: false },
+            { id: "g3", hanzi: "和", pinyin: "hé", correct: false }
+          ]
+        },
+        {
+          type: "listening",
+          badge: "Lesson 3–4A • Listening",
+          promptEn: "Listen to the Mandarin question and select its English meaning:",
+          audioHanzi: "你爸爸做什么工作？",
+          options: [
+            { id: "a", text: "How many people are in your family?", correct: false },
+            { id: "b", text: "What job does your dad do?", correct: true },
+            { id: "c", text: "Does your mom work?", correct: false }
+          ]
+        },
+        {
+          type: "matching",
+          badge: "Lesson 3–4A • Occupations",
+          promptEn: "Match each Chinese occupation to its English meaning:",
+          pairs: [
+            { id: "j1", hanzi: "医生", pinyin: "yīshēng", en: "doctor" },
+            { id: "j2", hanzi: "商人", pinyin: "shāngrén", en: "businessperson" },
+            { id: "j3", hanzi: "律师", pinyin: "lǜshī", en: "lawyer" },
+            { id: "j4", hanzi: "经理", pinyin: "jīnglǐ", en: "manager" }
+          ]
+        },
+        {
+          type: "matching",
+          badge: "Lesson 3–4A • Family Members",
+          promptEn: "Match each Chinese family member to English:",
+          pairs: [
+            { id: "f1", hanzi: "爷爷", pinyin: "yéye", en: "paternal grandpa" },
+            { id: "f2", hanzi: "奶奶", pinyin: "nǎinai", en: "paternal grandma" },
+            { id: "f3", hanzi: "哥哥", pinyin: "gēge", en: "older brother" },
+            { id: "f4", hanzi: "妹妹", pinyin: "mèimei", en: "younger sister" }
+          ]
+        },
+        {
+          type: "speaking",
+          badge: "Lesson 3–4A • Speaking Challenge",
+          promptEn: "Say \"My dad is a businessperson, my mom is a teacher\" in Mandarin:",
+          targetHanzi: "我爸爸是商人我妈妈是老师",
+          targetPinyin: "wǒ bàba shì shāngrén, wǒ māma shì lǎoshī",
+          targetEn: "My dad is a businessperson, my mom is a teacher."
+        },
+        {
+          type: "speaking",
+          badge: "Lesson 3–4A • Speaking Challenge",
+          promptEn: "Ask \"How many people are in your family?\" in Mandarin:",
+          targetHanzi: "你家有几口人",
+          targetPinyin: "nǐ jiā yǒu jǐ kǒu rén",
+          targetEn: "How many people are in your family?"
+        }
+      ];
+    }
+
+    function getLesson4Questions() {
+      return [
+        {
+          type: "zh_to_en",
+          badge: "Lesson 4B • Chinese → English",
+          promptEn: "What does this phrase mean in English?",
+          hanzi: "黄色的裙子",
+          pinyin: "huángsè de qúnzi",
+          options: [
+            { id: "a", text: "Yellow skirt / dress", correct: true },
+            { id: "b", text: "Purple skirt / dress", correct: false },
+            { id: "c", text: "Orange shoes", correct: false },
+            { id: "d", text: "Green pants", correct: false }
+          ]
+        },
+        {
+          type: "zh_to_en",
+          badge: "Lesson 4B • Chinese → English",
+          promptEn: "Translate this phrase into English:",
+          hanzi: "粉红色的鞋子",
+          pinyin: "fěnhóngsè de xiézi",
+          options: [
+            { id: "a", text: "White T-shirt", correct: false },
+            { id: "b", text: "Pink shoes", correct: true },
+            { id: "c", text: "Black shorts", correct: false },
+            { id: "d", text: "Blue button-up shirt", correct: false }
+          ]
+        },
+        {
+          type: "en_to_zh",
+          badge: "Lesson 4B • English → Chinese",
+          promptEn: "Select the Mandarin for: \"Blue button-up shirt\"",
+          options: [
+            { id: "a", hanzi: "白色的T恤", pinyin: "báisè de T-xù", correct: false },
+            { id: "b", hanzi: "蓝色的衬衫", pinyin: "lánsè de chènshān", correct: true },
+            { id: "c", hanzi: "绿色的长裤", pinyin: "lǜsè de chángkù", correct: false },
+            { id: "d", hanzi: "黑色的短裤", pinyin: "hēisè de duǎnkù", correct: false }
+          ]
+        },
+        {
+          type: "en_to_zh",
+          badge: "Lesson 4B • English → Chinese",
+          promptEn: "Select the Mandarin for: \"Black shorts\"",
+          options: [
+            { id: "a", hanzi: "黑色的短裤", pinyin: "hēisè de duǎnkù", correct: true },
+            { id: "b", hanzi: "绿色的长裤", pinyin: "lǜsè de chángkù", correct: false },
+            { id: "c", hanzi: "橙色的鞋子", pinyin: "chéngsè de xiézi", correct: false },
+            { id: "d", hanzi: "紫色的裙子", pinyin: "zǐsè de qúnzi", correct: false }
+          ]
+        },
+        {
+          type: "word_bank",
+          badge: "Lesson 4B • Word Bank",
+          promptEn: "I like wearing a yellow skirt / dress.",
+          targetHanzi: "我喜欢穿黄色的裙子",
+          tiles: [
+            { hanzi: "我", pinyin: "wǒ" },
+            { hanzi: "喜欢", pinyin: "xǐhuān" },
+            { hanzi: "穿", pinyin: "chuān" },
+            { hanzi: "黄色", pinyin: "huángsè" },
+            { hanzi: "的", pinyin: "de" },
+            { hanzi: "裙子", pinyin: "qúnzi" }
+          ],
+          distractors: [
+            { hanzi: "紫色", pinyin: "zǐsè" },
+            { hanzi: "鞋子", pinyin: "xiézi" }
+          ]
+        },
+        {
+          type: "word_bank",
+          badge: "Lesson 4B • Word Bank",
+          promptEn: "White T-shirt and black shorts",
+          targetHanzi: "白色的T恤和黑色的短裤",
+          tiles: [
+            { hanzi: "白色", pinyin: "báisè" },
+            { hanzi: "的", pinyin: "de" },
+            { hanzi: "T恤", pinyin: "T-xù" },
+            { hanzi: "和", pinyin: "hé" },
+            { hanzi: "黑色", pinyin: "hēisè" },
+            { hanzi: "的", pinyin: "de" },
+            { hanzi: "短裤", pinyin: "duǎnkù" }
+          ],
+          distractors: [
+            { hanzi: "蓝色", pinyin: "lánsè" },
+            { hanzi: "长裤", pinyin: "chángkù" }
+          ]
+        },
+        {
+          type: "listening",
+          badge: "Lesson 4B • Listening",
+          promptEn: "Tap the speaker and choose the sentence you hear!",
+          audioHanzi: "你喜欢穿什么颜色的鞋子？",
+          options: [
+            { id: "a", text: "What color shoes do you like to wear?", correct: true },
+            { id: "b", text: "I like wearing a yellow skirt, what about you?", correct: false },
+            { id: "c", text: "I like wearing a blue shirt and green pants.", correct: false }
+          ]
+        },
+        {
+          type: "matching",
+          badge: "Lesson 4B • Matching Pairs",
+          promptEn: "Match each Chinese color word to its English meaning:",
+          pairs: [
+            { id: "m1", hanzi: "黄色", pinyin: "huángsè", en: "yellow" },
+            { id: "m2", hanzi: "紫色", pinyin: "zǐsè", en: "purple" },
+            { id: "m3", hanzi: "粉红色", pinyin: "fěnhóngsè", en: "pink" },
+            { id: "m4", hanzi: "橙色", pinyin: "chéngsè", en: "orange" }
+          ]
+        },
+        {
+          type: "dialogue",
+          badge: "Lesson 4B • Dialogue",
+          promptEn: "Fill in the missing word in Person B's reply:",
+          speakerA: {
+            hanzi: "我喜欢穿黄色的裙子，你呢？",
+            pinyin: "Wǒ xǐhuān chuān huángsè de qúnzi, nǐ ne?",
+            en: "I like wearing a yellow skirt/dress, what about you?"
+          },
+          beforeHanzi: "我喜欢穿",
+          afterHanzi: "的。",
+          targetEn: "Target: \"I like wearing a purple one.\"",
+          choices: [
+            { id: "d1", hanzi: "紫色", pinyin: "zǐsè", correct: true },
+            { id: "d2", hanzi: "白色", pinyin: "báisè", correct: false },
+            { id: "d3", hanzi: "绿色", pinyin: "lǜsè", correct: false }
+          ]
+        },
+        {
+          type: "speaking",
+          badge: "Lesson 4B • Speaking Challenge",
+          promptEn: "Say \"I like wearing pink shoes\" in Mandarin:",
+          targetHanzi: "我喜欢穿粉红色的鞋子",
+          targetPinyin: "wǒ xǐhuān chuān fěnhóngsè de xiézi",
+          targetEn: "I like wearing pink shoes."
+        },
+        {
+          type: "speaking",
+          badge: "Lesson 4B • Speaking Challenge",
+          promptEn: "Say \"Blue button-up shirt and green pants\" in Mandarin:",
+          targetHanzi: "蓝色的衬衫和绿色的长裤",
+          targetPinyin: "lánsè de chènshān hé lǜsè de chángkù",
+          targetEn: "Blue button-up shirt and green pants."
+        }
+      ];
+    }
+
+    function getPinyinStrokesQuestions() {
+      return [
+        {
+          type: "tone_id",
+          badge: "Pinyin Tones • 四种声调",
+          promptEn: "Listen & read the syllable below. Which tone is it?",
+          syllable: "bà",
+          combo: "b-à → bà (e.g., 爸爸)",
+          speakChar: "爸",
+          toneNum: 4,
+          options: [
+            { id: "t1", text: "1st Tone (ˉ flat & high)", correct: false },
+            { id: "t2", text: "2nd Tone (ˊ rising)", correct: false },
+            { id: "t3", text: "3rd Tone (ˇ dipping)", correct: false },
+            { id: "t4", text: "4th Tone (ˋ falling)", correct: true }
+          ]
+        },
+        {
+          type: "tone_id",
+          badge: "Pinyin Tones • 四种声调",
+          promptEn: "Listen & read the syllable below. Which tone is it?",
+          syllable: "mǎ",
+          combo: "m-ǎ → mǎ (e.g., 马)",
+          speakChar: "马",
+          toneNum: 3,
+          options: [
+            { id: "t1", text: "1st Tone (ˉ flat & high)", correct: false },
+            { id: "t2", text: "2nd Tone (ˊ rising)", correct: false },
+            { id: "t3", text: "3rd Tone (ˇ dipping)", correct: true },
+            { id: "t4", text: "4th Tone (ˋ falling)", correct: false }
+          ]
+        },
+        {
+          type: "tone_id",
+          badge: "Pinyin Tones • 四种声调",
+          promptEn: "Listen & read the syllable below. Which tone is it?",
+          syllable: "fó",
+          combo: "f-ó → fó (e.g., 佛)",
+          speakChar: "佛",
+          toneNum: 2,
+          options: [
+            { id: "t1", text: "1st Tone (ˉ flat & high)", correct: false },
+            { id: "t2", text: "2nd Tone (ˊ rising)", correct: true },
+            { id: "t3", text: "3rd Tone (ˇ dipping)", correct: false },
+            { id: "t4", text: "4th Tone (ˋ falling)", correct: false }
+          ]
+        },
+        {
+          type: "tone_id",
+          badge: "Pinyin Tones • 四种声调",
+          promptEn: "Listen & read the syllable below. Which tone is it?",
+          syllable: "pū",
+          combo: "p-ū → pū (e.g., 扑)",
+          speakChar: "扑",
+          toneNum: 1,
+          options: [
+            { id: "t1", text: "1st Tone (ˉ flat & high)", correct: true },
+            { id: "t2", text: "2nd Tone (ˊ rising)", correct: false },
+            { id: "t3", text: "3rd Tone (ˇ dipping)", correct: false },
+            { id: "t4", text: "4th Tone (ˋ falling)", correct: false }
+          ]
+        },
+        {
+          type: "zh_to_en",
+          badge: "Pinyin Blending • b p m f",
+          promptEn: "What is the combined syllable for: \"b - í\"?",
+          hanzi: "b - í → ?",
+          pinyin: "initial b + 2nd tone í",
+          options: [
+            { id: "a", text: "bī (1st tone)", correct: false },
+            { id: "b", text: "bí (2nd tone)", correct: true },
+            { id: "c", text: "bǐ (3rd tone)", correct: false },
+            { id: "d", text: "bì (4th tone)", correct: false }
+          ]
+        },
+        {
+          type: "zh_to_en",
+          badge: "Pinyin Vowels • i, u, ü",
+          promptEn: "Which vowel has two dots on top and four tones (ǖ ǘ ǚ ǜ)?",
+          hanzi: "ǖ  ǘ  ǚ  ǜ",
+          pinyin: "rounded front high vowel",
+          options: [
+            { id: "a", text: "ü", correct: true },
+            { id: "b", text: "u", correct: false },
+            { id: "c", text: "i", correct: false },
+            { id: "d", text: "e", correct: false }
+          ]
+        },
+        {
+          type: "stroke_id",
+          badge: "Basic Strokes • 笔画",
+          promptEn: "Identify the Chinese name of this stroke:",
+          stroke: BASIC_STROKES[2],
+          options: [
+            { id: "a", hanzi: "横折钩", pinyin: "héng zhé gōu", correct: true },
+            { id: "b", hanzi: "竖弯钩", pinyin: "shù wān gōu", correct: false },
+            { id: "c", hanzi: "横折", pinyin: "héng zhé", correct: false },
+            { id: "d", hanzi: "横钩", pinyin: "héng gōu", correct: false }
+          ]
+        },
+        {
+          type: "stroke_id",
+          badge: "Basic Strokes • 笔画",
+          promptEn: "Identify the Chinese name of this stroke:",
+          stroke: BASIC_STROKES[5],
+          options: [
+            { id: "a", hanzi: "竖折", pinyin: "shù zhé", correct: false },
+            { id: "b", hanzi: "竖弯钩", pinyin: "shù wān gōu", correct: true },
+            { id: "c", hanzi: "卧钩", pinyin: "wò gōu", correct: false },
+            { id: "d", hanzi: "弯钩", pinyin: "wān gōu", correct: false }
+          ]
+        },
+        {
+          type: "stroke_id",
+          badge: "Basic Strokes • 笔画",
+          promptEn: "Identify the Chinese name of this stroke:",
+          stroke: BASIC_STROKES[7],
+          options: [
+            { id: "a", hanzi: "撇折", pinyin: "piě zhé", correct: false },
+            { id: "b", hanzi: "撇点", pinyin: "piě diǎn", correct: false },
+            { id: "c", hanzi: "横撇", pinyin: "héng piě", correct: true },
+            { id: "d", hanzi: "提", pinyin: "tí", correct: false }
+          ]
+        },
+        {
+          type: "stroke_id",
+          badge: "Basic Strokes • 笔画",
+          promptEn: "Identify the Chinese name of this stroke:",
+          stroke: BASIC_STROKES[10],
+          options: [
+            { id: "a", hanzi: "弯钩", pinyin: "wān gōu", correct: false },
+            { id: "b", hanzi: "卧钩", pinyin: "wò gōu", correct: true },
+            { id: "c", hanzi: "横钩", pinyin: "héng gōu", correct: false },
+            { id: "d", hanzi: "横折提", pinyin: "héng zhé tí", correct: false }
+          ]
+        },
+        {
+          type: "speaking",
+          badge: "Pinyin Speaking • 四种声调",
+          promptEn: "Pronounce the 4 tones of 'ma' aloud: mā, má, mǎ, mà (妈麻马骂):",
+          targetHanzi: "妈麻马骂",
+          targetPinyin: "mā, má, mǎ, mà",
+          targetEn: "Practice 1st, 2nd, 3rd, and 4th tones clearly!"
+        }
+      ];
+    }
+
+    function buildQuestionsForCourse(courseId, modeFilter) {
+      let pool = [];
+      if (courseId === "lesson1") {
+        pool = getLesson1Questions();
+      } else if (courseId === "lesson2") {
+        pool = getLesson2Questions();
+      } else if (courseId === "lesson3") {
+        pool = getLesson3Questions();
+      } else if (courseId === "lesson4") {
+        pool = getLesson4Questions();
+      } else if (courseId === "lab") {
+        pool = getPinyinStrokesQuestions();
+      } else {
+        pool = [
+          ...shuffle(getLesson1Questions()).slice(0, 4),
+          ...shuffle(getLesson2Questions()).slice(0, 4),
+          ...shuffle(getLesson3Questions()).slice(0, 4),
+          ...shuffle(getLesson4Questions()).slice(0, 4),
+          ...shuffle(getPinyinStrokesQuestions()).slice(0, 3)
+        ];
+      }
+
+      if (modeFilter === "speaking_only") {
+        const allSpeaking = [
+          ...getLesson1Questions(),
+          ...getLesson2Questions(),
+          ...getLesson3Questions(),
+          ...getLesson4Questions(),
+          ...getPinyinStrokesQuestions()
+        ].filter(q => q.type === "speaking");
+
+        const filtered = pool.filter(q => q.type === "speaking");
+        pool = filtered.length > 0 ? filtered : allSpeaking;
+      }
+
+      return shuffle(pool);
+    }
+
+    /* ==========================================================================
+       5. GAME STATE & SCREEN RENDERING
+       ========================================================================== */
+    const state = {
+      screen: "home",
+      courseId: "lesson4",
+      courseTitleZh: "第四课 不同颜色的服装",
+      courseSubEn: "Lesson 4B • Different Colored Clothes",
+      modeFilter: "all",
+
+      questions: [],
+      index: 0,
+      xp: 0,
+      hearts: 5,
+      answered: 0,
+      correct: 0,
+      checked: false,
+      complete: false,
+      pinyinOn: true,
+
+      selectedOption: null,
+      wordBankPool: [],
+      builtTiles: [],
+      matchLeft: [],
+      matchRight: [],
+      selLeft: null,
+      selRight: null,
+      matchedIds: new Set(),
+      spokenTranscript: "",
+      speechError: "",
+      speechEval: null,
+
+      // Writing Practice Studio (田字格 + Stroke Sequence) state
+      writeDeckId: "lesson1",
+      writeItemIdx: 0,
+      writeCharIdx: 0,
+      writeLevel: "guided", // "guided" | "trace" | "peek" | "dictation"
+      writeGuideShown: true,
+      writeRevealed: false,
+      writeDiagonal: false,
+      writeCustomItems: [],
+      writeStrokesBySlot: {},
+      masteredChars: new Set(),
+
+      // Stroke sequence animation & guided tracing state
+      strokeData: null,
+      strokeLoading: false,
+      activeStrokeIdx: 0,
+      guidedCompletedCount: 0,
+      guidedFeedback: "",
+      guidedFeedbackType: "info", // "info" | "ok" | "warn"
+      isAnimatingStrokes: false,
+      animSpeedSlow: false
+    };
+
+    try {
+      const savedStars = JSON.parse(localStorage.getItem("mq_mastered_chars") || "[]");
+      if (Array.isArray(savedStars)) {
+        state.masteredChars = new Set(savedStars);
+      }
+    } catch (e) {}
+
+    function persistMasteredChars() {
+      try {
+        localStorage.setItem("mq_mastered_chars", JSON.stringify(Array.from(state.masteredChars)));
+      } catch (e) {}
+    }
+
+    let strokeAnimRaf = null;
+    function stopStrokeAnimation() {
+      state.isAnimatingStrokes = false;
+      if (strokeAnimRaf) {
+        cancelAnimationFrame(strokeAnimRaf);
+        strokeAnimRaf = null;
+      }
+    }
+
+    function goHome() {
+      stopMicRecognition();
+      stopStrokeAnimation();
+      state.screen = "home";
+      state.complete = false;
+      document.getElementById("progress-wrapper").classList.add("hidden");
+      document.getElementById("bottom-bar").classList.add("hidden");
+      document.getElementById("topbar-unit").textContent = "Chinese Language 2 • SY 2026–2027";
+      document.getElementById("topbar-lesson").textContent = "选择课程 • All Lessons";
+      renderStage();
+    }
+
+    function openWritingStudio(deckId) {
+      unlockAudioOnce();
+      stopMicRecognition();
+      stopStrokeAnimation();
+      if (deckId && (WRITING_DECKS[deckId] || deckId === "custom")) {
+        state.writeDeckId = deckId;
+        state.writeItemIdx = 0;
+        state.writeCharIdx = 0;
+      }
+      state.writeRevealed = false;
+      state.writeGuideShown = (state.writeLevel === "trace" || state.writeLevel === "guided");
+      state.activeStrokeIdx = 0;
+      state.guidedCompletedCount = 0;
+      state.guidedFeedback = "";
+      state.screen = "writing";
+
+      document.getElementById("progress-wrapper").classList.add("hidden");
+      document.getElementById("bottom-bar").classList.add("hidden");
+      document.getElementById("topbar-unit").textContent = "Handwriting Studio • 田字格笔顺";
+      document.getElementById("topbar-lesson").textContent = "写字与笔顺 • Stroke Order & Writing";
+      loadCurrentCharStrokesAndRender(false);
+    }
+
+    function setModeFilter(mode) {
+      state.modeFilter = mode;
+      playChime("tap");
+      renderStage();
+    }
+
+    function startCourse(courseId) {
+      unlockAudioOnce();
+      stopMicRecognition();
+      stopStrokeAnimation();
+      state.courseId = courseId || "lesson4";
+
+      const metaMap = {
+        lesson1: { zh: "第一课 长相 • 数字 1–10", en: "Lesson 1 • Physical Features & Numbers" },
+        lesson2: { zh: "第二课 社区和交通工具", en: "Lesson 2 • Community & Transportation" },
+        lesson3: { zh: "第三-四课 家庭成员和职业", en: "Lesson 3–4A • Family & Occupations" },
+        lesson4: { zh: "第四课 不同颜色的服装", en: "Lesson 4B • Different Colored Clothes" },
+        lab: { zh: "拼音声调与基本笔画", en: "Pinyin, Tones & Strokes Lab" },
+        mixed: { zh: "全学期综合复习", en: "All-Lesson Mixed Review" }
+      };
+
+      const meta = metaMap[state.courseId] || metaMap.mixed;
+      state.courseTitleZh = meta.zh;
+      state.courseSubEn = meta.en;
+
+      state.screen = "quiz";
+      state.questions = buildQuestionsForCourse(state.courseId, state.modeFilter);
+      state.index = 0;
+      state.hearts = 5;
+      state.answered = 0;
+      state.correct = 0;
+      state.complete = false;
+
+      document.getElementById("progress-wrapper").classList.remove("hidden");
+      document.getElementById("bottom-bar").classList.remove("hidden");
+      document.getElementById("topbar-unit").textContent = state.courseSubEn;
+      document.getElementById("topbar-lesson").textContent = state.courseTitleZh;
+
+      prepareQuestion();
+      updateTopBar();
+      renderStage();
+    }
+
+    function prepareQuestion() {
+      stopMicRecognition();
+      state.checked = false;
+      state.selectedOption = null;
+      state.builtTiles = [];
+      state.selLeft = null;
+      state.selRight = null;
+      state.matchedIds = new Set();
+      state.spokenTranscript = "";
+      state.speechError = "";
+      state.speechEval = null;
+
+      const q = state.questions[state.index];
+      if (!q) return;
+
+      if (q.type === "word_bank") {
+        const combined = [...q.tiles, ...q.distractors].map((t, i) => ({
+          uid: i,
+          hanzi: t.hanzi,
+          pinyin: t.pinyin
+        }));
+        state.wordBankPool = shuffle(combined);
+      } else if (q.type === "matching") {
+        state.matchLeft = shuffle(q.pairs);
+        state.matchRight = shuffle(q.pairs);
+      }
+
+      resetBottomBar();
+    }
+
+    function updateTopBar() {
+      document.getElementById("xp-count").textContent = state.xp;
+      document.getElementById("hearts-count").textContent = state.hearts;
+      const pct = state.complete
+        ? 100
+        : Math.round((state.index / Math.max(state.questions.length, 1)) * 100);
+      document.getElementById("progress-fill").style.width = pct + "%";
+    }
+
+    function togglePinyin() {
+      state.pinyinOn = !state.pinyinOn;
+      document.body.classList.toggle("hide-pinyin", !state.pinyinOn);
+      const btn = document.getElementById("pinyin-btn");
+      btn.className = state.pinyinOn ? "btn btn-selected pill-btn" : "btn btn-white pill-btn";
+    }
+
+    function renderStage() {
+      const stage = document.getElementById("game-stage");
+
+      if (state.screen === "home") {
+        renderHomeScreen(stage);
+        return;
+      }
+
+      if (state.screen === "writing") {
+        renderWritingStudio(stage);
+        return;
+      }
+
+      if (state.complete) {
+        renderCompleteScreen(stage);
+        return;
+      }
+
+      const q = state.questions[state.index];
+      if (!q) return;
+
+      let html = `<div class="pop-in">
+        <div class="q-header">
+          <span class="q-badge ${q.type === "speaking" ? "speaking" : ""}">${q.badge}</span>
+          <span class="q-counter">Round ${state.index + 1} of ${state.questions.length}</span>
+        </div>
+        <h2 class="q-title">${q.promptEn}</h2>`;
+
+      if (q.type === "speaking") {
+        html += `
+          <div class="speak-stage">
+            <div class="pinyin" style="font-size:16px; font-weight:800; color:var(--blue-dark);">${q.targetPinyin}</div>
+            <div class="zh speak-target-zh">${q.targetHanzi}</div>
+            <div class="speak-target-en">${q.targetEn}</div>
+
+            <div class="speak-audio-row">
+              <button class="btn btn-blue pill-btn" style="padding:10px 16px;" onclick="speakChinese('${q.targetHanzi}', 0.95)">
+                🔊 Listen 1.0x
+              </button>
+              <button class="btn btn-white pill-btn" style="padding:10px 14px; color:var(--blue-dark);" onclick="speakChinese('${q.targetHanzi}', 0.68)">
+                🐢 Slow
+              </button>
+            </div>
+
+            <button class="btn ${isListeningMic ? "mic-recording" : "btn-red"} mic-btn"
+              onclick="toggleMicrophone()" ${state.checked ? "disabled" : ""}>
+              <span style="font-size:34px;">${isListeningMic ? "⏹️" : "🎤"}</span>
+              <span style="font-size:11px; text-transform:uppercase;">${isListeningMic ? "Listening..." : "Tap to Speak"}</span>
+            </button>
+
+            <div class="transcript-box">
+              ${isListeningMic
+                ? `<div style="font-size:13px; font-weight:800; color:var(--red);">🎙️ Listening for Mandarin... Speak now!</div>`
+                : state.spokenTranscript
+                  ? `<div style="font-size:11px; font-weight:800; color:#64748b;">RECOGNIZED SPEECH</div>
+                     <div class="zh" style="font-size:20px; font-weight:900; color:#1e293b; margin-top:2px;">${state.spokenTranscript}</div>`
+                  : `<div style="font-size:13px; font-weight:700; color:#94a3b8;">Tap the microphone and read the Chinese phrase aloud</div>`
+              }
+              ${state.speechError
+                ? `<div style="font-size:12px; font-weight:800; color:#e11d48; margin-top:6px;">${state.speechError}</div>`
+                : ""
+              }
+            </div>
+
+            <div class="self-check-row">
+              <span style="font-size:12px; font-weight:700; color:#64748b;">Practicing aloud with a parent?</span>
+              <button class="btn btn-white pill-btn" style="color:var(--green-dark); border-color:var(--green-border);"
+                onclick="completeSpeakingSelfCheck()" ${state.checked ? "disabled" : ""}>
+                ✓ I Spoke It Aloud!
+              </button>
+            </div>
+          </div>`;
+      } else if (q.type === "tone_id") {
+        html += `
+          <div class="prompt-box">
+            <button class="btn btn-blue speaker-btn" onclick="speakChinese('${q.speakChar}', 0.85, ${q.toneNum})" title="Listen to Tone">🔊</button>
+            <div>
+              <div style="font-size:13px; font-weight:800; color:var(--blue-dark);">${q.combo}</div>
+              <div style="font-size:36px; font-weight:900; color:#1e293b; letter-spacing:0.04em;">${q.syllable}</div>
+            </div>
+          </div>
+          <div class="options-grid-2">
+            ${q.options.map(opt => `
+              <button class="btn ${state.selectedOption === opt.id ? "btn-selected" : "btn-white"} option-card"
+                onclick="pickOption('${opt.id}')">
+                <span class="option-main-en">${opt.text}</span>
+              </button>
+            `).join("")}
+          </div>`;
+      } else if (q.type === "stroke_id") {
+        html += `
+          <div class="stroke-prompt-box">
+            <div class="tian-zi-ge">
+              ${renderStrokeSvg(q.stroke, 84)}
+            </div>
+            <div>
+              <div style="font-size:12px; font-weight:800; color:#d97706; text-transform:uppercase;">${q.stroke.set} • 笔画</div>
+              <div style="font-size:16px; font-weight:800; color:#475569; margin-top:4px;">${q.stroke.desc}</div>
+            </div>
+          </div>
+          <div class="options-grid-2">
+            ${q.options.map(opt => `
+              <button class="btn ${state.selectedOption === opt.id ? "btn-selected" : "btn-white"} option-card"
+                onclick="pickOption('${opt.id}', '${opt.hanzi}')">
+                <span class="pinyin option-pinyin">${opt.pinyin}</span>
+                <span class="zh option-main-zh">${opt.hanzi}</span>
+              </button>
+            `).join("")}
+          </div>`;
+      } else if (q.type === "zh_to_en") {
+        const isPurePinyin = /^[a-zA-Zāáǎàōóǒòēéěèīíǐìūúǔùǖǘǚǜ\s\-→?]+$/.test(q.hanzi);
+        html += `
+          <div class="prompt-box">
+            ${!isPurePinyin
+              ? `<button class="btn btn-blue speaker-btn" onclick="speakChinese('${q.hanzi}', 0.95)" title="Listen">🔊</button>`
+              : `<div class="speaker-btn" style="background:#f3e8ff; color:#7e22ce; display:flex; align-items:center; justify-content:center; font-weight:900;">拼</div>`
+            }
+            <div>
+              <div class="pinyin prompt-pinyin">${q.pinyin}</div>
+              <div class="zh prompt-hanzi">${q.hanzi}</div>
+            </div>
+          </div>
+          <div class="options-grid-2">
+            ${q.options.map(opt => `
+              <button class="btn ${state.selectedOption === opt.id ? "btn-selected" : "btn-white"} option-card"
+                onclick="pickOption('${opt.id}')">
+                <span class="option-main-en">${opt.text}</span>
+              </button>
+            `).join("")}
+          </div>`;
+      } else if (q.type === "en_to_zh") {
+        html += `
+          <div class="options-grid-2">
+            ${q.options.map(opt => `
+              <button class="btn ${state.selectedOption === opt.id ? "btn-selected" : "btn-white"} option-card"
+                onclick="pickOption('${opt.id}', '${opt.hanzi}')">
+                <span class="pinyin option-pinyin">${opt.pinyin}</span>
+                <span class="zh option-main-zh">${opt.hanzi}</span>
+              </button>
+            `).join("")}
+          </div>`;
+      } else if (q.type === "word_bank") {
+        const usedSet = new Set(state.builtTiles);
+        html += `
+          <div style="margin-bottom:14px;">
+            <button class="btn btn-white pill-btn" style="color:var(--blue-dark);" onclick="speakChinese('${q.targetHanzi}', 0.85)">
+              🔊 Listen to Sentence
+            </button>
+          </div>
+          <div class="sentence-tray">
+            ${state.builtTiles.length === 0
+              ? `<span class="tray-placeholder">Tap the Mandarin word tiles below in order...</span>`
+              : state.builtTiles.map((uid, pos) => {
+                  const t = state.wordBankPool.find(x => x.uid === uid);
+                  return `
+                    <button class="btn btn-selected word-tile" onclick="removeTile(${pos})">
+                      <span class="pinyin tile-pinyin">${t.pinyin}</span>
+                      <span class="zh tile-hanzi">${t.hanzi}</span>
+                    </button>`;
+                }).join("")
+            }
+          </div>
+          <div class="word-bank-pool">
+            ${state.wordBankPool.map(t => usedSet.has(t.uid)
+              ? `<div class="word-tile-ghost">
+                   <span class="tile-pinyin">${t.pinyin}</span>
+                   <span class="zh tile-hanzi">${t.hanzi}</span>
+                 </div>`
+              : `<button class="btn btn-white word-tile" onclick="addTile(${t.uid})">
+                   <span class="pinyin tile-pinyin">${t.pinyin}</span>
+                   <span class="zh tile-hanzi">${t.hanzi}</span>
+                 </button>`
+            ).join("")}
+          </div>`;
+      } else if (q.type === "listening") {
+        html += `
+          <div class="listen-controls">
+            <button class="btn btn-blue listen-big" onclick="speakChinese('${q.audioHanzi}', 1.0)">
+              <span style="font-size:32px;">🔊</span>
+              <span style="font-size:11px; text-transform:uppercase;">1.0x Normal</span>
+            </button>
+            <button class="btn btn-white listen-slow" onclick="speakChinese('${q.audioHanzi}', 0.68)">
+              <span style="font-size:26px;">🐢</span>
+              <span style="font-size:10px; text-transform:uppercase;">0.7x Slow</span>
+            </button>
+          </div>
+          <div class="listen-list">
+            ${q.options.map((opt, idx) => `
+              <button class="btn ${state.selectedOption === opt.id ? "btn-selected" : "btn-white"} listen-option"
+                onclick="pickOption('${opt.id}')">
+                <span class="listen-num">${idx + 1}</span>
+                <span style="font-size:15px;">${opt.text}</span>
+              </button>
+            `).join("")}
+          </div>`;
+      } else if (q.type === "matching") {
+        html += `
+          <div class="match-grid">
+            <div class="match-col">
+              ${state.matchLeft.map(item => {
+                const done = state.matchedIds.has(item.id);
+                const sel = state.selLeft === item.id;
+                const cls = done ? "btn-matched" : (sel ? "btn-selected" : "btn-white");
+                return `
+                  <button id="ml-${item.id}" class="btn ${cls} match-card"
+                    onclick="pickMatch('left', '${item.id}', '${item.hanzi}')">
+                    <span class="pinyin" style="font-size:12px;">${item.pinyin}</span>
+                    <span class="zh" style="font-size:20px; font-weight:900;">${item.hanzi}</span>
+                  </button>`;
+              }).join("")}
+            </div>
+            <div class="match-col">
+              ${state.matchRight.map(item => {
+                const done = state.matchedIds.has(item.id);
+                const sel = state.selRight === item.id;
+                const cls = done ? "btn-matched" : (sel ? "btn-selected" : "btn-white");
+                return `
+                  <button id="mr-${item.id}" class="btn ${cls} match-card"
+                    onclick="pickMatch('right', '${item.id}')">
+                    <span style="font-size:15px;">${item.en}</span>
+                  </button>`;
+              }).join("")}
+            </div>
+          </div>`;
+      } else if (q.type === "dialogue") {
+        const chosen = q.choices.find(c => c.id === state.selectedOption);
+        html += `
+          <div class="dialogue-box">
+            <div class="speaker-a-row">
+              <button class="btn btn-blue" style="width:42px; height:42px; border-radius:14px; flex-shrink:0;"
+                onclick="speakChinese('${q.speakerA.hanzi}', 0.95)">🔊</button>
+              <div class="bubble-a">
+                <div class="speaker-tag" style="color:#64748b;">Speaker A</div>
+                <div class="pinyin" style="font-size:12px; font-weight:800; color:var(--blue-dark);">${q.speakerA.pinyin}</div>
+                <div class="zh" style="font-size:18px; font-weight:800; color:#1e293b;">${q.speakerA.hanzi}</div>
+                <div style="font-size:12px; font-weight:700; color:#64748b; margin-top:4px;">${q.speakerA.en}</div>
+              </div>
+            </div>
+            <div class="bubble-b">
+              <div class="speaker-tag" style="color:#059669;">Speaker B</div>
+              <div class="zh" style="font-size:20px; font-weight:900; color:#1e293b; line-height:1.6;">
+                <span>${q.beforeHanzi}</span>
+                <span class="blank-slot ${chosen ? "filled" : ""}">
+                  ${chosen
+                    ? `<span class="pinyin" style="font-size:10px; font-weight:800;">${chosen.pinyin}</span><span>${chosen.hanzi}</span>`
+                    : `<span>____</span>`
+                  }
+                </span>
+                <span>${q.afterHanzi}</span>
+              </div>
+              <div style="font-size:12px; font-weight:700; color:#047857; margin-top:6px;">${q.targetEn}</div>
+            </div>
+          </div>
+          <div class="choices-3">
+            ${q.choices.map(c => `
+              <button class="btn ${state.selectedOption === c.id ? "btn-selected" : "btn-white"} option-card"
+                onclick="pickOption('${c.id}', '${c.hanzi}')">
+                <span class="pinyin option-pinyin">${c.pinyin}</span>
+                <span class="zh option-main-zh">${c.hanzi}</span>
+              </button>
+            `).join("")}
+          </div>`;
+      }
+
+      html += `</div>`;
+      stage.innerHTML = html;
+      syncCheckButton();
+    }
+
+    function renderHomeScreen(container) {
+      const isSpeakOnly = state.modeFilter === "speaking_only";
+      container.innerHTML = `
+        <div class="pop-in">
+          <div class="home-hero">
+            <h1 class="zh">中文学习乐园 • Mandarin Quest</h1>
+            <p>Chinese Language 2 (SY 2026–2027) • Select a lesson, speaking mode, or stroke-order writing grid</p>
+          </div>
+
+          <div class="mode-banner">
+            <div>
+              <div style="font-size:13px; font-weight:900; color:#1e293b;">🎯 Practice Mode</div>
+              <div style="font-size:12px; font-weight:700; color:#64748b;">Switch between Quiz Mix, Speaking Only, or Tianzige Stroke Order</div>
+            </div>
+            <div class="mode-toggle-group">
+              <button class="mode-pill ${!isSpeakOnly ? "active" : ""}" onclick="setModeFilter('all')">
+                ✨ All Challenges
+              </button>
+              <button class="mode-pill ${isSpeakOnly ? "active" : ""}" onclick="setModeFilter('speaking_only')">
+                🎤 Speaking Only
+              </button>
+              <button class="mode-pill" style="color:#b45309;" onclick="openWritingStudio()">
+                ✍️ Stroke Order (田字格)
+              </button>
+            </div>
+          </div>
+
+          <div class="lesson-cards">
+            <!-- Writing & Stroke Order Studio Card -->
+            <div class="lesson-card" style="border-color:#fde68a; background:linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);">
+              <div class="lesson-meta">
+                <div class="lesson-icon zh" style="background:#fef3c7; border:2px solid #f59e0b; color:#b45309;">田</div>
+                <div>
+                  <div class="lesson-tag" style="color:#b45309;">Handwriting & Stroke Sequence • 田字格笔顺 (${state.masteredChars.size} ⭐)</div>
+                  <div class="lesson-name-zh zh">Stroke Order Animation & Guided Tracing Studio</div>
+                  <div class="lesson-name-en">Watch step-by-step stroke animations, trace strokes in sequence, or test memory dictation!</div>
+                </div>
+              </div>
+              <div class="lesson-actions">
+                <button class="btn btn-orange" style="padding:12px 18px; border-radius:16px; font-size:13px;" onclick="openWritingStudio()">
+                  ✍️ Open Studio
+                </button>
+              </div>
+            </div>
+
+            <!-- Lesson 1 -->
+            <div class="lesson-card">
+              <div class="lesson-meta">
+                <div class="lesson-icon zh" style="background:#fef3c7; color:#d97706;">眼</div>
+                <div>
+                  <div class="lesson-tag" style="color:#d97706;">Lesson 1 • 第一课</div>
+                  <div class="lesson-name-zh zh">长相 & 数字 1–10 (Physical Features)</div>
+                  <div class="lesson-name-en">眼睛, 鼻子, 嘴巴, 头发, AA的 reduplication & Numbers 一 to 十</div>
+                </div>
+              </div>
+              <div class="lesson-actions">
+                <button class="btn btn-orange" style="padding:12px 18px; border-radius:16px; font-size:13px;" onclick="startCourse('lesson1')">
+                  ${isSpeakOnly ? "🎤 Speak L1" : "▶ Start L1"}
+                </button>
+              </div>
+            </div>
+
+            <!-- Lesson 2 -->
+            <div class="lesson-card">
+              <div class="lesson-meta">
+                <div class="lesson-icon zh" style="background:#ddf4ff; color:var(--blue-dark);">车</div>
+                <div>
+                  <div class="lesson-tag" style="color:var(--blue-dark);">Lesson 2 • 第二课</div>
+                  <div class="lesson-name-zh zh">社区和交通工具 (Community & Transport)</div>
+                  <div class="lesson-name-en">学校, 教会, 医院, 商场, 电车, 自行车, 火车, 飞机 & Time words</div>
+                </div>
+              </div>
+              <div class="lesson-actions">
+                <button class="btn btn-blue" style="padding:12px 18px; border-radius:16px; font-size:13px;" onclick="startCourse('lesson2')">
+                  ${isSpeakOnly ? "🎤 Speak L2" : "▶ Start L2"}
+                </button>
+              </div>
+            </div>
+
+            <!-- Lesson 3-4A -->
+            <div class="lesson-card">
+              <div class="lesson-meta">
+                <div class="lesson-icon zh" style="background:#ffe4e6; color:#e11d48;">家</div>
+                <div>
+                  <div class="lesson-tag" style="color:#e11d48;">Lesson 3–4A • 第三-四课</div>
+                  <div class="lesson-name-zh zh">家庭成员和职业 & 数字 17–80</div>
+                  <div class="lesson-name-en">爷爷, 奶奶, 医生, 商人, 律师, 经理, 吗/呢/和 & Numbers 十七–八十</div>
+                </div>
+              </div>
+              <div class="lesson-actions">
+                <button class="btn btn-red" style="padding:12px 18px; border-radius:16px; font-size:13px;" onclick="startCourse('lesson3')">
+                  ${isSpeakOnly ? "🎤 Speak L3" : "▶ Start L3"}
+                </button>
+              </div>
+            </div>
+
+            <!-- Lesson 4B -->
+            <div class="lesson-card">
+              <div class="lesson-meta">
+                <div class="lesson-icon zh" style="background:#d7ffb8; color:var(--green-dark);">衣</div>
+                <div>
+                  <div class="lesson-tag" style="color:var(--green-dark);">Lesson 4B • 第四课</div>
+                  <div class="lesson-name-zh zh">不同颜色的服装 (Colored Clothes)</div>
+                  <div class="lesson-name-en">裙子, 鞋子, T恤, 短裤, 衬衫, 长裤 & 8 Colors</div>
+                </div>
+              </div>
+              <div class="lesson-actions">
+                <button class="btn btn-green" style="padding:12px 18px; border-radius:16px; font-size:13px;" onclick="startCourse('lesson4')">
+                  ${isSpeakOnly ? "🎤 Speak L4" : "▶ Start L4"}
+                </button>
+              </div>
+            </div>
+
+            <!-- Pinyin, Tones & Strokes Lab -->
+            <div class="lesson-card">
+              <div class="lesson-meta">
+                <div class="lesson-icon zh" style="background:#f3e8ff; color:#7e22ce;">声</div>
+                <div>
+                  <div class="lesson-tag" style="color:#7e22ce;">Phonics & Writing • 拼音与笔画</div>
+                  <div class="lesson-name-zh zh">Pinyin Tones, b-p-m-f & Basic Strokes</div>
+                  <div class="lesson-name-en">4 Tones (a/o/e/i/u/ü), b/p/m/f blending & 14 Stroke Names</div>
+                </div>
+              </div>
+              <div class="lesson-actions">
+                <button class="btn btn-purple" style="padding:12px 18px; border-radius:16px; font-size:13px;" onclick="startCourse('lab')">
+                  ${isSpeakOnly ? "🎤 Speak Tones" : "🎵 Start Lab"}
+                </button>
+              </div>
+            </div>
+
+            <!-- All-Lesson Mixed Review -->
+            <div class="lesson-card" style="border-color:#cbd5e1; background:#f8fafc;">
+              <div class="lesson-meta">
+                <div class="lesson-icon zh" style="background:#1e293b; color:#ffffff;">总</div>
+                <div>
+                  <div class="lesson-tag" style="color:#334155;">Master Challenge • 综合复习</div>
+                  <div class="lesson-name-zh zh">All-Lesson Mixed Review (Lessons 1–4 + Lab)</div>
+                  <div class="lesson-name-en">Shuffled review across all vocabulary, sentences, tones & strokes!</div>
+                </div>
+              </div>
+              <div class="lesson-actions">
+                <button class="btn btn-green" style="padding:12px 18px; border-radius:16px; font-size:13px;" onclick="startCourse('mixed')">
+                  ${isSpeakOnly ? "🎤 Speak All" : "⚡ Start Mix"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       6. TIANZIGE (田字格) WRITING STUDIO WITH STROKE SEQUENCE & GUIDED TRACING
+       ========================================================================== */
+    function getActiveWritingItems() {
+      if (state.writeDeckId === "custom" && state.writeCustomItems.length > 0) {
+        return state.writeCustomItems;
+      }
+      const deck = WRITING_DECKS[state.writeDeckId] || WRITING_DECKS.lesson1;
+      return deck.items;
+    }
+
+    function getCurrentWritingTarget() {
+      const items = getActiveWritingItems();
+      const item = items[state.writeItemIdx] || items[0];
+      const isStrokeMode = Boolean(item.strokeObj);
+      const chars = isStrokeMode ? [item.text] : Array.from(item.text);
+      if (state.writeCharIdx >= chars.length) state.writeCharIdx = 0;
+      const activeChar = chars[state.writeCharIdx];
+      return { items, item, isStrokeMode, chars, activeChar };
+    }
+
+    async function loadCurrentCharStrokesAndRender(autoAnimate = false) {
+      stopStrokeAnimation();
+      const { item, isStrokeMode, activeChar } = getCurrentWritingTarget();
+      state.strokeLoading = true;
+      state.strokeData = null;
+      state.activeStrokeIdx = 0;
+      state.guidedCompletedCount = 0;
+      state.guidedFeedback = "";
+      renderStage();
+
+      const data = await ensureCharacterStrokeData(activeChar, isStrokeMode ? item.strokeObj : null);
+      state.strokeLoading = false;
+      state.strokeData = data;
+      renderStage();
+
+      if (autoAnimate && data && data.medians && data.medians.length > 0) {
+        animateStrokeSequence();
+      }
+    }
+
+    function selectWritingDeck(deckId) {
+      playChime("tap");
+      state.writeDeckId = deckId;
+      state.writeItemIdx = 0;
+      state.writeCharIdx = 0;
+      state.writeRevealed = false;
+      loadCurrentCharStrokesAndRender(false);
+    }
+
+    function setWritingLevel(level) {
+      playChime("tap");
+      stopStrokeAnimation();
+      state.writeLevel = level;
+      state.writeRevealed = false;
+      state.writeGuideShown = (level === "trace" || level === "guided");
+      state.guidedCompletedCount = 0;
+      state.guidedFeedback = "";
+      if (level === "guided") {
+        state.activeStrokeIdx = 0;
+      }
+      renderStage();
+
+      const { item } = getCurrentWritingTarget();
+      if (level === "dictation" && item) {
+        speakChinese(item.text, 0.9);
+      }
+    }
+
+    function selectWritingChar(charIdx) {
+      playChime("tap");
+      state.writeCharIdx = charIdx;
+      state.writeRevealed = false;
+      const { item, isStrokeMode, chars } = getCurrentWritingTarget();
+      if (!isStrokeMode && chars[charIdx]) {
+        speakChinese(chars[charIdx], 0.95);
+      }
+      loadCurrentCharStrokesAndRender(false);
+    }
+
+    function prevWritingItem() {
+      const items = getActiveWritingItems();
+      state.writeItemIdx = (state.writeItemIdx - 1 + items.length) % items.length;
+      state.writeCharIdx = 0;
+      state.writeRevealed = false;
+      playChime("tap");
+      loadCurrentCharStrokesAndRender(false);
+    }
+
+    function nextWritingItem() {
+      const items = getActiveWritingItems();
+      state.writeItemIdx = (state.writeItemIdx + 1) % items.length;
+      state.writeCharIdx = 0;
+      state.writeRevealed = false;
+      playChime("tap");
+      loadCurrentCharStrokesAndRender(false);
+    }
+
+    function toggleWritingGuide() {
+      playChime("tap");
+      state.writeGuideShown = !state.writeGuideShown;
+      renderStage();
+    }
+
+    function toggleWritingDiagonal() {
+      playChime("tap");
+      state.writeDiagonal = !state.writeDiagonal;
+      renderStage();
+    }
+
+    function toggleAnimSpeed() {
+      playChime("tap");
+      state.animSpeedSlow = !state.animSpeedSlow;
+      renderStage();
+    }
+
+    function revealDictationOverlay() {
+      playChime("tap");
+      state.writeRevealed = !state.writeRevealed;
+      const { item } = getCurrentWritingTarget();
+      if (item) speakChinese(item.text, 0.95);
+      renderStage();
+    }
+
+    function selectStrokeStep(idx) {
+      stopStrokeAnimation();
+      if (!state.strokeData || !state.strokeData.medians) return;
+      const total = state.strokeData.medians.length;
+      state.activeStrokeIdx = Math.max(0, Math.min(total - 1, idx));
+      if (state.writeLevel === "guided") {
+        state.guidedCompletedCount = state.activeStrokeIdx;
+        state.guidedFeedback = `Trace Stroke ${state.activeStrokeIdx + 1} of ${total} from the green start dot!`;
+        state.guidedFeedbackType = "info";
+      }
+      playChime("tap");
+      renderStage();
+    }
+
+    function prevStrokeStep() {
+      selectStrokeStep(state.activeStrokeIdx - 1);
+    }
+
+    function nextStrokeStep() {
+      if (!state.strokeData || !state.strokeData.medians) return;
+      const next = (state.activeStrokeIdx + 1) % state.strokeData.medians.length;
+      selectStrokeStep(next);
+    }
+
+    function animateStrokeSequence() {
+      if (!state.strokeData || !state.strokeData.medians || state.strokeData.medians.length === 0) return;
+      stopStrokeAnimation();
+
+      const medians = state.strokeData.medians;
+      const total = medians.length;
+      state.isAnimatingStrokes = true;
+      state.activeStrokeIdx = 0;
+      renderStage();
+
+      const perStrokeMs = state.animSpeedSlow ? 1050 : 620;
+      const pauseMs = 180;
+      let strokeIdx = 0;
+      let startTime = performance.now();
+
+      function step(now) {
+        if (!state.isAnimatingStrokes) return;
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / perStrokeMs);
+
+        if (state.activeStrokeIdx !== strokeIdx) {
+          state.activeStrokeIdx = strokeIdx;
+          updateStrokeStepPillsOnly();
+        }
+
+        drawStrokeAnimationFrame(strokeIdx, progress);
+
+        if (elapsed >= perStrokeMs + pauseMs) {
+          strokeIdx++;
+          if (strokeIdx >= total) {
+            state.isAnimatingStrokes = false;
+            state.activeStrokeIdx = total - 1;
+            renderStage();
+            return;
+          }
+          startTime = now;
+        }
+        strokeAnimRaf = requestAnimationFrame(step);
+      }
+
+      strokeAnimRaf = requestAnimationFrame(step);
+    }
+
+    function updateStrokeStepPillsOnly() {
+      const pills = document.querySelectorAll(".stroke-step-pill");
+      pills.forEach((p, idx) => {
+        p.classList.toggle("active", idx === state.activeStrokeIdx);
+        p.classList.toggle("done", idx < state.activeStrokeIdx);
+      });
+      const badge = document.getElementById("stroke-step-badge");
+      if (badge && state.strokeData) {
+        badge.textContent = `Stroke ${state.activeStrokeIdx + 1} / ${state.strokeData.medians.length}`;
+      }
+    }
+
+    function drawStrokeAnimationFrame(currentIdx, progress) {
+      const canvas = document.getElementById("tianzige-anim-canvas");
+      if (!canvas || !state.strokeData) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const size = canvas.width / dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, size, size);
+
+      const medians = state.strokeData.medians;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      // 1. Draw completed strokes in solid slate-blue
+      for (let s = 0; s < currentIdx; s++) {
+        drawSmoothMedianPolyline(ctx, medians[s], size, Math.max(10, size * 0.042), "#1cb0f6", 1.0);
+      }
+
+      // 2. Draw current stroke partially up to `progress` in bright red
+      if (currentIdx < medians.length) {
+        drawSmoothMedianPolyline(ctx, medians[currentIdx], size, Math.max(11, size * 0.046), "#ff4b4b", progress);
+      }
+    }
+
+    function drawSmoothMedianPolyline(ctx, pts, size, width, color, progress) {
+      if (!pts || pts.length === 0) return;
+      if (pts.length === 1) {
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc((pts[0][0] / 100) * size, (pts[0][1] / 100) * size, width * 0.55, 0, Math.PI * 2);
+        ctx.fill();
+        return;
+      }
+
+      // Compute cumulative segment lengths
+      const segLens = [];
+      let totalLen = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const dx = pts[i][0] - pts[i - 1][0];
+        const dy = pts[i][1] - pts[i - 1][1];
+        const d = Math.hypot(dx, dy);
+        segLens.push(d);
+        totalLen += d;
+      }
+
+      const targetLen = totalLen * Math.max(0.02, Math.min(1, progress));
+      let acc = 0;
+      let tipX = (pts[0][0] / 100) * size;
+      let tipY = (pts[0][1] / 100) * size;
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(tipX, tipY);
+
+      for (let i = 1; i < pts.length; i++) {
+        const seg = segLens[i - 1];
+        if (acc + seg <= targetLen) {
+          tipX = (pts[i][0] / 100) * size;
+          tipY = (pts[i][1] / 100) * size;
+          ctx.lineTo(tipX, tipY);
+          acc += seg;
+        } else {
+          const remain = targetLen - acc;
+          const t = seg > 0 ? remain / seg : 0;
+          const ix = pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t;
+          const iy = pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t;
+          tipX = (ix / 100) * size;
+          tipY = (iy / 100) * size;
+          ctx.lineTo(tipX, tipY);
+          break;
+        }
+      }
+      ctx.stroke();
+
+      // Glowing brush tip dot during animation
+      if (progress < 1) {
+        ctx.fillStyle = "#ffc800";
+        ctx.beginPath();
+        ctx.arc(tipX, tipY, width * 0.52, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function getCurrentStrokeSlotKey() {
+      return `${state.writeDeckId}_${state.writeItemIdx}_${state.writeCharIdx}_${state.writeLevel}`;
+    }
+
+    function undoWritingStroke() {
+      stopStrokeAnimation();
+      const key = getCurrentStrokeSlotKey();
+      const strokes = state.writeStrokesBySlot[key] || [];
+      if (strokes.length > 0) {
+        strokes.pop();
+        if (state.writeLevel === "guided" && state.guidedCompletedCount > 0) {
+          state.guidedCompletedCount = Math.max(0, state.guidedCompletedCount - 1);
+          state.activeStrokeIdx = state.guidedCompletedCount;
+          state.guidedFeedback = `Undid stroke. Trace Stroke ${state.activeStrokeIdx + 1}!`;
+          state.guidedFeedbackType = "info";
+        }
+        playChime("tap");
+        renderStage();
+      }
+    }
+
+    function clearWritingBox() {
+      stopStrokeAnimation();
+      const key = getCurrentStrokeSlotKey();
+      state.writeStrokesBySlot[key] = [];
+      state.writeRevealed = false;
+      state.guidedCompletedCount = 0;
+      state.activeStrokeIdx = 0;
+      state.guidedFeedback = "";
+      playChime("tap");
+      renderStage();
+    }
+
+    function saveWritingStar() {
+      const { item, isStrokeMode, chars, activeChar } = getCurrentWritingTarget();
+      if (!item) return;
+
+      const key = getCurrentStrokeSlotKey();
+      const strokes = state.writeStrokesBySlot[key] || [];
+      if (strokes.length === 0) {
+        playChime("wrong");
+        state.guidedFeedback = "Draw the character inside the red box first!";
+        state.guidedFeedbackType = "warn";
+        renderStage();
+        return;
+      }
+
+      if (!state.masteredChars.has(activeChar)) {
+        state.masteredChars.add(activeChar);
+        persistMasteredChars();
+      }
+
+      state.xp += 10;
+      updateTopBar();
+      playChime("correct");
+      speakChinese(activeChar, 0.95);
+
+      if (!isStrokeMode && state.writeCharIdx + 1 < chars.length) {
+        state.writeCharIdx++;
+        state.writeRevealed = false;
+        loadCurrentCharStrokesAndRender(false);
+        return;
+      }
+      renderStage();
+    }
+
+    function addCustomWritingWord() {
+      const input = document.getElementById("custom-write-input");
+      if (!input) return;
+      const raw = (input.value || "").trim();
+      if (!raw) return;
+
+      state.writeCustomItems.unshift({
+        text: raw,
+        pinyin: "custom practice",
+        en: "Custom character / phrase"
+      });
+      state.writeDeckId = "custom";
+      state.writeItemIdx = 0;
+      state.writeCharIdx = 0;
+      state.writeRevealed = false;
+      speakChinese(raw, 0.95);
+      loadCurrentCharStrokesAndRender(false);
+    }
+
+    function validateGuidedStroke(drawnPts, targetMedian) {
+      if (!drawnPts || drawnPts.length < 2 || !targetMedian || targetMedian.length === 0) {
+        return false;
+      }
+      const startDrawn = { x: drawnPts[0].x * 100, y: drawnPts[0].y * 100 };
+      const endDrawn = { x: drawnPts[drawnPts.length - 1].x * 100, y: drawnPts[drawnPts.length - 1].y * 100 };
+
+      const startTarget = { x: targetMedian[0][0], y: targetMedian[0][1] };
+      const endTarget = { x: targetMedian[targetMedian.length - 1][0], y: targetMedian[targetMedian.length - 1][1] };
+
+      const distStart = Math.hypot(startDrawn.x - startTarget.x, startDrawn.y - startTarget.y);
+      const distEnd = Math.hypot(endDrawn.x - endTarget.x, endDrawn.y - endTarget.y);
+
+      // Generous kid-friendly tolerance (28 units on 100x100 grid)
+      return distStart <= 28 && distEnd <= 32;
+    }
+
+    function renderStrokeOrderOverlaySvg(strokeData, activeIdx, completedCount, isGuidedMode, isAnimating) {
+      if (!strokeData || !strokeData.medians || strokeData.medians.length === 0) return "";
+      const medians = strokeData.medians;
+      const total = medians.length;
+
+      let svgContent = "";
+
+      // Draw ghost outline of entire character lightly
+      medians.forEach((med, idx) => {
+        const d = medianPointsToSvgPath(med);
+        let strokeColor = "rgba(148, 163, 184, 0.28)";
+        if (isGuidedMode && idx < completedCount) {
+          strokeColor = "rgba(88, 204, 2, 0.45)";
+        } else if (!isAnimating && idx < activeIdx) {
+          strokeColor = "rgba(28, 176, 246, 0.45)";
+        }
+        svgContent += `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      });
+
+      // Highlight the currently selected/guided stroke with start dot + arrow direction
+      const targetIdx = isGuidedMode ? Math.min(completedCount, total - 1) : activeIdx;
+      const activeMed = medians[targetIdx];
+      if (activeMed && activeMed.length > 0 && !isAnimating) {
+        const activeD = medianPointsToSvgPath(activeMed);
+        const startPt = activeMed[0];
+        const endPt = activeMed[activeMed.length - 1];
+
+        svgContent += `<path d="${activeD}" fill="none" stroke="rgba(255, 75, 75, 0.72)" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>`;
+
+        // Starting circle + number label
+        svgContent += `
+          <circle cx="${startPt[0]}" cy="${startPt[1]}" r="5.2" fill="#22c55e" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="${startPt[0]}" y="${startPt[1] + 2.2}" text-anchor="middle" font-size="6.2" font-weight="900" fill="#ffffff">${targetIdx + 1}</text>
+        `;
+
+        // Direction indicator at end point
+        if (activeMed.length > 1) {
+          svgContent += `<circle cx="${endPt[0]}" cy="${endPt[1]}" r="3.2" fill="#ef4444" stroke="#ffffff" stroke-width="1"/>`;
+        }
+      }
+
+      return `<svg class="tianzige-vector-layer" viewBox="0 0 100 100">${svgContent}</svg>`;
+    }
+
+    function renderWritingStudio(container) {
+      const { items, item, isStrokeMode, chars, activeChar } = getCurrentWritingTarget();
+      const isStarred = state.masteredChars.has(activeChar);
+
+      const hasStrokeData = Boolean(state.strokeData && state.strokeData.medians && state.strokeData.medians.length > 0);
+      const totalStrokes = hasStrokeData ? state.strokeData.medians.length : 0;
+      const isGuided = state.writeLevel === "guided";
+
+      const showHeaderText = state.writeLevel !== "dictation" || state.writeRevealed;
+      const showCanvasGuide =
+        (state.writeLevel === "trace" && state.writeGuideShown) ||
+        (state.writeLevel === "peek" && state.writeGuideShown) ||
+        (state.writeLevel === "dictation" && state.writeRevealed);
+
+      const deckKeys = Object.keys(WRITING_DECKS);
+      if (state.writeCustomItems.length > 0) deckKeys.push("custom");
+
+      container.innerHTML = `
+        <div class="writing-studio pop-in">
+          <!-- Deck Selector Pills -->
+          <div class="writing-deck-pills">
+            ${deckKeys.map(k => {
+              const label = k === "custom" ? "✨ Custom Words" : WRITING_DECKS[k].title;
+              return `<button class="deck-pill ${state.writeDeckId === k ? "active" : ""}" onclick="selectWritingDeck('${k}')">${label}</button>`;
+            }).join("")}
+          </div>
+
+          <!-- 4 Practice Modes -->
+          <div class="writing-levels">
+            <button class="level-pill ${state.writeLevel === "guided" ? "active" : ""}" onclick="setWritingLevel('guided')">
+              🎯 Guided Order (笔顺)
+            </button>
+            <button class="level-pill ${state.writeLevel === "trace" ? "active" : ""}" onclick="setWritingLevel('trace')">
+              1️⃣ Free Trace (描红)
+            </button>
+            <button class="level-pill ${state.writeLevel === "peek" ? "active" : ""}" onclick="setWritingLevel('peek')">
+              2️⃣ Peek & Write (看写)
+            </button>
+            <button class="level-pill ${state.writeLevel === "dictation" ? "active" : ""}" onclick="setWritingLevel('dictation')">
+              3️⃣ Dictation (默写)
+            </button>
+          </div>
+
+          <!-- Word Prompt Header -->
+          <div class="writing-word-header">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <button class="btn btn-blue" style="width:44px; height:44px; border-radius:14px; font-size:19px; flex-shrink:0;"
+                onclick="speakChinese('${item.text}', 0.92)">🔊</button>
+              <div>
+                <div style="font-size:11px; font-weight:800; color:#94a3b8; text-transform:uppercase;">
+                  Word ${state.writeItemIdx + 1} of ${items.length}
+                </div>
+                ${showHeaderText
+                  ? `<div class="pinyin" style="font-size:13px; font-weight:800; color:var(--blue-dark);">${item.pinyin}</div>
+                     <div class="zh" style="font-size:21px; font-weight:900; color:#1e293b;">${item.text} <span style="font-size:13px; font-weight:700; color:#64748b;">(${item.en})</span></div>`
+                  : `<div class="pinyin" style="font-size:14px; font-weight:800; color:var(--blue-dark);">${item.pinyin}</div>
+                     <div style="font-size:16px; font-weight:900; color:#b45309;">🎧 Listen & write from memory: "${item.en}"</div>`
+                }
+              </div>
+            </div>
+
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-white pill-btn" onclick="prevWritingItem()">◀ Prev</button>
+              <button class="btn btn-white pill-btn" onclick="nextWritingItem()">Next ▶</button>
+            </div>
+          </div>
+
+          <!-- Multi-character Tabs -->
+          ${!isStrokeMode ? `
+            <div class="char-tabs-row">
+              ${chars.map((ch, idx) => {
+                const active = idx === state.writeCharIdx;
+                const done = state.masteredChars.has(ch);
+                const label = (state.writeLevel === "dictation" && !state.writeRevealed)
+                  ? `字 ${idx + 1}`
+                  : ch;
+                return `
+                  <button class="btn ${active ? "btn-selected" : "btn-white"} char-tab zh ${done ? "mastered-dot" : ""}"
+                    onclick="selectWritingChar(${idx})">
+                    ${label}
+                  </button>`;
+              }).join("")}
+            </div>
+          ` : ""}
+
+          <!-- Stroke Sequence Panel -->
+          <div class="stroke-seq-panel">
+            <div class="stroke-seq-top">
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-blue pill-btn" onclick="animateStrokeSequence()" ${!hasStrokeData ? "disabled" : ""}>
+                  ${state.isAnimatingStrokes ? "⏳ Playing..." : "▶ Animate Stroke Order"}
+                </button>
+                <button class="btn btn-white pill-btn" onclick="toggleAnimSpeed()">
+                  ${state.animSpeedSlow ? "🐢 Slow" : "⚡ 1.0x"}
+                </button>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:5px;">
+                <button class="btn btn-white pill-btn" style="padding:5px 8px;" onclick="prevStrokeStep()" ${!hasStrokeData ? "disabled" : ""}>◀</button>
+                <span id="stroke-step-badge" style="font-size:12px; font-weight:900; color:#0369a1; min-width:74px; text-align:center;">
+                  ${state.strokeLoading ? "Loading..." : hasStrokeData ? `Stroke ${state.activeStrokeIdx + 1} / ${totalStrokes}` : "Free Grid"}
+                </span>
+                <button class="btn btn-white pill-btn" style="padding:5px 8px;" onclick="nextStrokeStep()" ${!hasStrokeData ? "disabled" : ""}>▶</button>
+              </div>
+            </div>
+
+            ${hasStrokeData ? `
+              <div class="stroke-pills-row">
+                <span style="font-size:11px; font-weight:800; color:#0369a1; margin-right:2px;">Steps:</span>
+                ${state.strokeData.medians.map((_, idx) => {
+                  const isActive = isGuided
+                    ? idx === Math.min(state.guidedCompletedCount, totalStrokes - 1)
+                    : idx === state.activeStrokeIdx;
+                  const isDone = isGuided
+                    ? idx < state.guidedCompletedCount
+                    : idx < state.activeStrokeIdx;
+                  return `
+                    <button class="stroke-step-pill ${isActive ? "active" : isDone ? "done" : ""}"
+                      onclick="selectStrokeStep(${idx})">
+                      ${idx + 1}
+                    </button>`;
+                }).join("")}
+              </div>
+            ` : `
+              <div style="font-size:11.5px; font-weight:700; color:#64748b;">
+                ${state.strokeLoading ? "Fetching stroke order vector..." : "Trace or write freely in the Tianzige grid below!"}
+              </div>
+            `}
+          </div>
+
+          <!-- Tianzige (田字格) Practice Box -->
+          <div class="tianzige-stage">
+            <div class="tianzige-frame">
+              <!-- Grid Crosshairs SVG -->
+              <svg class="tianzige-grid-svg" viewBox="0 0 100 100">
+                <line x1="50" y1="0" x2="50" y2="100" stroke="#fca5a5" stroke-width="0.9" stroke-dasharray="3 3" />
+                <line x1="0" y1="50" x2="100" y2="50" stroke="#fca5a5" stroke-width="0.9" stroke-dasharray="3 3" />
+                ${state.writeDiagonal ? `
+                  <line x1="0" y1="0" x2="100" y2="100" stroke="#fecaca" stroke-width="0.7" stroke-dasharray="3 3" />
+                  <line x1="100" y1="0" x2="0" y2="100" stroke="#fecaca" stroke-width="0.7" stroke-dasharray="3 3" />
+                ` : ""}
+              </svg>
+
+              <!-- Font Guide Layer (for Free Trace / Peek / Dictation Reveal) -->
+              ${(showCanvasGuide && !isGuided && !state.isAnimatingStrokes) ? `
+                <div class="tianzige-guide-layer ${state.writeRevealed ? "reveal-overlay" : ""}">
+                  ${isStrokeMode
+                    ? `<svg width="82%" height="82%" viewBox="0 0 100 100">
+                         <path d="${item.strokeObj.path}" fill="none" stroke="${state.writeRevealed ? "rgba(22,163,74,0.45)" : "rgba(148,163,184,0.38)"}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                       </svg>`
+                    : activeChar
+                  }
+                </div>
+              ` : ""}
+
+              <!-- Vector Stroke Sequence Overlay (Green Start Dot + Dashed Red Next Stroke) -->
+              ${(hasStrokeData && (isGuided || state.writeGuideShown) && state.writeLevel !== "dictation")
+                ? renderStrokeOrderOverlaySvg(
+                    state.strokeData,
+                    state.activeStrokeIdx,
+                    state.guidedCompletedCount,
+                    isGuided,
+                    state.isAnimatingStrokes
+                  )
+                : ""
+              }
+
+              <!-- Stroke Animation Overlay Canvas -->
+              <canvas id="tianzige-anim-canvas" class="tianzige-canvas" style="pointer-events:none;"></canvas>
+
+              <!-- Interactive User Brush Canvas -->
+              <canvas id="tianzige-canvas" class="tianzige-canvas"></canvas>
+
+              ${hasStrokeData ? `<div class="stroke-counter-badge">${totalStrokes} strokes</div>` : ""}
+              ${isStarred ? `<div class="star-stamp-badge">⭐ Mastered</div>` : ""}
+            </div>
+
+            ${state.guidedFeedback ? `
+              <div class="guided-feedback-pill" style="
+                background:${state.guidedFeedbackType === "ok" ? "#dcfce7" : state.guidedFeedbackType === "warn" ? "#fee2e2" : "#e0f2fe"};
+                color:${state.guidedFeedbackType === "ok" ? "#15803d" : state.guidedFeedbackType === "warn" ? "#b91c1c" : "#0369a1"};
+              ">
+                ${state.guidedFeedback}
+              </div>
+            ` : isGuided && hasStrokeData ? `
+              <div class="guided-feedback-pill" style="background:#e0f2fe; color:#0369a1;">
+                🎯 Start at the green dot <strong>${Math.min(state.guidedCompletedCount + 1, totalStrokes)}</strong> and follow the red dashed stroke!
+              </div>
+            ` : ""}
+          </div>
+
+          <!-- Writing Toolbar -->
+          <div class="writing-toolbar">
+            <button class="btn btn-white pill-btn" onclick="undoWritingStroke()">↩️ Undo</button>
+            <button class="btn btn-white pill-btn" onclick="clearWritingBox()">🗑️ Clear</button>
+            <button class="btn btn-white pill-btn" onclick="toggleWritingDiagonal()">
+              ${state.writeDiagonal ? "田 Tianzige" : "米 Mizige"}
+            </button>
+            ${state.writeLevel !== "dictation"
+              ? `<button class="btn btn-white pill-btn" onclick="toggleWritingGuide()">
+                   ${state.writeGuideShown ? "🙈 Hide Guide" : "👁️ Show Guide"}
+                 </button>`
+              : `<button class="btn btn-blue pill-btn" onclick="revealDictationOverlay()">
+                   ${state.writeRevealed ? "🙈 Hide Answer" : "🔍 Reveal & Compare"}
+                 </button>`
+            }
+            <button class="btn btn-green pill-btn" style="padding:8px 16px;" onclick="saveWritingStar()">
+              ⭐ Done (+10 XP)
+            </button>
+          </div>
+
+          <!-- Custom Character / Name Input -->
+          <div class="custom-write-bar">
+            <input id="custom-write-input" class="custom-write-input zh" type="text" maxlength="10"
+              placeholder="Type any Chinese character/word to see stroke order (e.g. 林玉美)..."
+              onkeydown="if(event.key==='Enter') addCustomWritingWord()" />
+            <button class="btn btn-blue pill-btn" style="padding:10px 16px;" onclick="addCustomWritingWord()">
+              + Practice
+            </button>
+          </div>
+        </div>
+      `;
+
+      setupTianzigeCanvas();
+    }
+
+    function setupTianzigeCanvas() {
+      const canvas = document.getElementById("tianzige-canvas");
+      const animCanvas = document.getElementById("tianzige-anim-canvas");
+      if (!canvas) return;
+
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const size = Math.max(Math.round(rect.width), 240);
+
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      if (animCanvas) {
+        animCanvas.width = size * dpr;
+        animCanvas.height = size * dpr;
+        const aCtx = animCanvas.getContext("2d");
+        aCtx.scale(dpr, dpr);
+      }
+
+      const slotKey = getCurrentStrokeSlotKey();
+      if (!state.writeStrokesBySlot[slotKey]) {
+        state.writeStrokesBySlot[slotKey] = [];
+      }
+
+      let isDrawing = false;
+      let currentStroke = null;
+
+      function getNormalizedPos(evt) {
+        const r = canvas.getBoundingClientRect();
+        return {
+          x: (evt.clientX - r.left) / r.width,
+          y: (evt.clientY - r.top) / r.height
+        };
+      }
+
+      canvas.onpointerdown = function (evt) {
+        evt.preventDefault();
+        stopStrokeAnimation();
+        canvas.setPointerCapture(evt.pointerId);
+        isDrawing = true;
+        currentStroke = [getNormalizedPos(evt)];
+        state.writeStrokesBySlot[slotKey].push(currentStroke);
+        redrawTianzigeCanvas();
+      };
+
+      canvas.onpointermove = function (evt) {
+        if (!isDrawing || !currentStroke) return;
+        evt.preventDefault();
+        currentStroke.push(getNormalizedPos(evt));
+        redrawTianzigeCanvas();
+      };
+
+      function finishStroke(evt) {
+        if (!isDrawing) return;
+        isDrawing = false;
+        const finishedStroke = currentStroke;
+        currentStroke = null;
+        try {
+          if (evt && evt.pointerId !== undefined) {
+            canvas.releasePointerCapture(evt.pointerId);
+          }
+        } catch (e) {}
+
+        // Guided Stroke-Order Validation
+        if (
+          state.writeLevel === "guided" &&
+          state.strokeData &&
+          state.strokeData.medians &&
+          state.guidedCompletedCount < state.strokeData.medians.length
+        ) {
+          const total = state.strokeData.medians.length;
+          const expectedMed = state.strokeData.medians[state.guidedCompletedCount];
+          const ok = validateGuidedStroke(finishedStroke, expectedMed);
+
+          if (ok) {
+            state.guidedCompletedCount++;
+            state.activeStrokeIdx = Math.min(state.guidedCompletedCount, total - 1);
+            if (state.guidedCompletedCount >= total) {
+              playChime("correct");
+              const { activeChar } = getCurrentWritingTarget();
+              speakChinese(activeChar, 0.95);
+              state.guidedFeedback = `🎉 Awesome! All ${total} strokes written in exact order! Tap ⭐ Done (+10 XP)!`;
+              state.guidedFeedbackType = "ok";
+            } else {
+              playChime("tap");
+              state.guidedFeedback = `✓ Great! Now trace Stroke ${state.guidedCompletedCount + 1} of ${total}!`;
+              state.guidedFeedbackType = "ok";
+            }
+            renderStage();
+          } else {
+            // Pop wrong stroke and prompt child to start from green dot
+            state.writeStrokesBySlot[slotKey].pop();
+            playChime("wrong");
+            state.guidedFeedback = `Start at the green dot ${state.guidedCompletedCount + 1} and follow the red dashed stroke!`;
+            state.guidedFeedbackType = "warn";
+            renderStage();
+          }
+        }
+      }
+
+      canvas.onpointerup = finishStroke;
+      canvas.onpointercancel = finishStroke;
+
+      redrawTianzigeCanvas();
+    }
+
+    function redrawTianzigeCanvas() {
+      const canvas = document.getElementById("tianzige-canvas");
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const size = canvas.width / dpr;
+
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, size, size);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#1e293b";
+      ctx.fillStyle = "#1e293b";
+
+      const slotKey = getCurrentStrokeSlotKey();
+      const strokes = state.writeStrokesBySlot[slotKey] || [];
+
+      strokes.forEach(pts => {
+        if (!pts || pts.length === 0) return;
+        if (pts.length === 1) {
+          ctx.beginPath();
+          ctx.arc(pts[0].x * size, pts[0].y * size, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+        ctx.beginPath();
+        ctx.lineWidth = Math.max(7.5, size * 0.034);
+        ctx.moveTo(pts[0].x * size, pts[0].y * size);
+        for (let i = 1; i < pts.length; i++) {
+          const midX = ((pts[i - 1].x + pts[i].x) / 2) * size;
+          const midY = ((pts[i - 1].y + pts[i].y) / 2) * size;
+          ctx.quadraticCurveTo(pts[i - 1].x * size, pts[i - 1].y * size, midX, midY);
+        }
+        const last = pts[pts.length - 1];
+        ctx.lineTo(last.x * size, last.y * size);
+        ctx.stroke();
+      });
+    }
+
+    /* ==========================================================================
+       7. QUIZ INTERACTIONS & ANSWER CHECKING
+       ========================================================================== */
+    function pickOption(optId, speakText) {
+      if (state.checked) return;
+      state.selectedOption = optId;
+      if (speakText) speakChinese(speakText, 1.0);
+      else playChime("tap");
+      renderStage();
+    }
+
+    function addTile(uid) {
+      if (state.checked) return;
+      const tile = state.wordBankPool.find(t => t.uid === uid);
+      if (tile) speakChinese(tile.hanzi, 1.0);
+      state.builtTiles.push(uid);
+      renderStage();
+    }
+
+    function removeTile(pos) {
+      if (state.checked) return;
+      playChime("tap");
+      state.builtTiles.splice(pos, 1);
+      renderStage();
+    }
+
+    function pickMatch(side, id, speakText) {
+      if (state.checked) return;
+      if (speakText) speakChinese(speakText, 1.0);
+      else playChime("tap");
+
+      if (side === "left") {
+        state.selLeft = (state.selLeft === id) ? null : id;
+      } else {
+        state.selRight = (state.selRight === id) ? null : id;
+      }
+
+      if (state.selLeft && state.selRight) {
+        if (state.selLeft === state.selRight) {
+          state.matchedIds.add(state.selLeft);
+          state.selLeft = null;
+          state.selRight = null;
+          playChime("correct");
+
+          const q = state.questions[state.index];
+          if (state.matchedIds.size === q.pairs.length) {
+            renderStage();
+            showResult(true, "All 4 pairs matched! 太棒了！");
+            return;
+          }
+        } else {
+          const elL = document.getElementById("ml-" + state.selLeft);
+          const elR = document.getElementById("mr-" + state.selRight);
+          if (elL) elL.classList.add("shake");
+          if (elR) elR.classList.add("shake");
+          playChime("wrong");
+          deductHeart();
+
+          setTimeout(() => {
+            state.selLeft = null;
+            state.selRight = null;
+            renderStage();
+          }, 380);
+          return;
+        }
+      }
+      renderStage();
+    }
+
+    function syncCheckButton() {
+      const btn = document.getElementById("primary-btn");
+      const q = state.questions[state.index];
+      if (!q || state.checked) return;
+
+      let canCheck = false;
+      if (
+        q.type === "zh_to_en" ||
+        q.type === "en_to_zh" ||
+        q.type === "listening" ||
+        q.type === "dialogue" ||
+        q.type === "tone_id" ||
+        q.type === "stroke_id"
+      ) {
+        canCheck = Boolean(state.selectedOption);
+      } else if (q.type === "word_bank") {
+        canCheck = state.builtTiles.length > 0;
+      } else if (q.type === "speaking") {
+        canCheck = Boolean(state.speechEval && state.speechEval.passed);
+      }
+
+      btn.disabled = !canCheck;
+      btn.className = canCheck
+        ? "btn btn-green action-btn-main"
+        : "btn btn-disabled action-btn-main";
+    }
+
+    function handlePrimaryAction() {
+      if (state.complete) {
+        startCourse(state.courseId);
+        return;
+      }
+      if (!state.checked) {
+        evaluateAnswer();
+      } else {
+        nextQuestion();
+      }
+    }
+
+    function evaluateAnswer() {
+      const q = state.questions[state.index];
+      let isCorrect = false;
+      let answerDetail = "";
+
+      if (q.type === "zh_to_en" || q.type === "listening" || q.type === "tone_id") {
+        const picked = q.options.find(o => o.id === state.selectedOption);
+        const right = q.options.find(o => o.correct);
+        isCorrect = Boolean(picked && picked.correct);
+        answerDetail = right.text;
+      } else if (q.type === "en_to_zh" || q.type === "stroke_id") {
+        const picked = q.options.find(o => o.id === state.selectedOption);
+        const right = q.options.find(o => o.correct);
+        isCorrect = Boolean(picked && picked.correct);
+        answerDetail = `${right.hanzi} (${right.pinyin})`;
+        if (isCorrect) speakChinese(right.hanzi, 1.0);
+      } else if (q.type === "word_bank") {
+        const built = state.builtTiles.map(uid => state.wordBankPool.find(t => t.uid === uid).hanzi).join("");
+        const target = q.tiles.map(t => t.hanzi).join("");
+        isCorrect = (built === target);
+        answerDetail = q.targetHanzi;
+        if (isCorrect) speakChinese(q.targetHanzi, 0.95);
+      } else if (q.type === "dialogue") {
+        const picked = q.choices.find(c => c.id === state.selectedOption);
+        const right = q.choices.find(c => c.correct);
+        isCorrect = Boolean(picked && picked.correct);
+        answerDetail = `${right.hanzi} (${right.pinyin})`;
+        if (isCorrect) speakChinese(q.beforeHanzi + right.hanzi + q.afterHanzi, 0.95);
+      } else if (q.type === "speaking") {
+        isCorrect = Boolean(state.speechEval && state.speechEval.passed);
+        answerDetail = `${q.targetHanzi} (${q.targetPinyin})`;
+      }
+
+      showResult(isCorrect, answerDetail);
+    }
+
+    function showResult(isCorrect, answerDetail) {
+      state.checked = true;
+      state.answered++;
+
+      const bar = document.getElementById("bottom-bar");
+      const icon = document.getElementById("fb-icon");
+      const title = document.getElementById("fb-title");
+      const sub = document.getElementById("fb-sub");
+      const btn = document.getElementById("primary-btn");
+      const skip = document.getElementById("skip-btn");
+
+      skip.classList.add("hidden");
+      icon.classList.remove("hidden");
+
+      if (isCorrect) {
+        state.correct++;
+        state.xp += 15;
+        playChime("correct");
+
+        bar.className = "bottom-bar state-correct";
+        icon.style.color = "var(--green)";
+        icon.textContent = "✓";
+        title.style.color = "var(--green-dark)";
+        title.textContent = "Great job! 很好 (Hěn hǎo)!";
+        sub.style.color = "var(--green-dark)";
+        sub.textContent = "+15 XP • " + answerDetail;
+
+        btn.disabled = false;
+        btn.className = "btn btn-green action-btn-main";
+        btn.textContent = "Continue";
+      } else {
+        playChime("wrong");
+        deductHeart();
+
+        bar.className = "bottom-bar state-wrong";
+        icon.style.color = "var(--red)";
+        icon.textContent = "✕";
+        title.style.color = "var(--red-dark)";
+        title.textContent = "Correct answer:";
+        sub.style.color = "var(--red-dark)";
+        sub.textContent = answerDetail;
+
+        btn.disabled = false;
+        btn.className = "btn btn-red action-btn-main";
+        btn.textContent = "Got it";
+      }
+
+      updateTopBar();
+    }
+
+    function resetBottomBar() {
+      const bar = document.getElementById("bottom-bar");
+      const icon = document.getElementById("fb-icon");
+      const title = document.getElementById("fb-title");
+      const sub = document.getElementById("fb-sub");
+      const btn = document.getElementById("primary-btn");
+      const skip = document.getElementById("skip-btn");
+
+      bar.className = "bottom-bar";
+      icon.classList.add("hidden");
+      title.textContent = "";
+      sub.textContent = "";
+      skip.classList.remove("hidden");
+      btn.textContent = "Check";
+      syncCheckButton();
+    }
+
+    function skipQuestion() {
+      if (state.checked) return;
+      stopMicRecognition();
+      const skipped = state.questions.splice(state.index, 1)[0];
+      state.questions.push(skipped);
+      prepareQuestion();
+      renderStage();
+    }
+
+    function nextQuestion() {
+      if (state.index + 1 >= state.questions.length) {
+        state.complete = true;
+        updateTopBar();
+        renderStage();
+      } else {
+        state.index++;
+        prepareQuestion();
+        renderStage();
+      }
+    }
+
+    function deductHeart() {
+      state.hearts = Math.max(0, state.hearts - 1);
+      updateTopBar();
+      if (state.hearts === 0) {
+        setTimeout(() => {
+          document.getElementById("hearts-modal").classList.add("open");
+        }, 350);
+      }
+    }
+
+    function refillHearts() {
+      state.hearts = 5;
+      updateTopBar();
+      closeHeartsModal();
+      playChime("correct");
+    }
+
+    function closeHeartsModal() {
+      document.getElementById("hearts-modal").classList.remove("open");
+    }
+
+    function renderCompleteScreen(container) {
+      playChime("correct");
+      const acc = state.answered > 0 ? Math.round((state.correct / state.answered) * 100) : 100;
+
+      container.innerHTML = `
+        <div class="complete-card pop-in">
+          <div style="font-size:56px; margin-bottom:8px;">🏆</div>
+          <h1 style="font-size:28px; font-weight:900; color:#d97706; margin-bottom:4px;">Quest Complete!</h1>
+          <div class="zh" style="font-size:17px; font-weight:800; color:#64748b;">${state.courseTitleZh}</div>
+
+          <div class="stats-row">
+            <div class="stat-box" style="background:#fffbeb; border:2px solid #fde68a;">
+              <div style="font-size:11px; font-weight:800; color:#d97706;">TOTAL XP</div>
+              <div style="font-size:20px; font-weight:900; color:#f59e0b; margin-top:4px;">⚡ ${state.xp}</div>
+            </div>
+            <div class="stat-box" style="background:#ecfdf5; border:2px solid #a7f3d0;">
+              <div style="font-size:11px; font-weight:800; color:#059669;">ACCURACY</div>
+              <div style="font-size:20px; font-weight:900; color:#10b981; margin-top:4px;">🎯 ${acc}%</div>
+            </div>
+            <div class="stat-box" style="background:#fff1f2; border:2px solid #fecdd3;">
+              <div style="font-size:11px; font-weight:800; color:#e11d48;">HEARTS</div>
+              <div style="font-size:20px; font-weight:900; color:#f43f5e; margin-top:4px;">❤️ ${state.hearts}</div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+            <button class="btn btn-green" style="padding:14px 22px; border-radius:16px; font-size:14px;" onclick="startCourse('${state.courseId}')">
+              🔄 Practice Again
+            </button>
+            <button class="btn btn-blue" style="padding:14px 22px; border-radius:16px; font-size:14px;" onclick="goHome()">
+              🏠 Choose Another Lesson
+            </button>
+          </div>
+        </div>
+      `;
+
+      const bar = document.getElementById("bottom-bar");
+      const icon = document.getElementById("fb-icon");
+      const title = document.getElementById("fb-title");
+      const sub = document.getElementById("fb-sub");
+      const btn = document.getElementById("primary-btn");
+      const skip = document.getElementById("skip-btn");
+
+      bar.className = "bottom-bar";
+      icon.classList.add("hidden");
+      skip.classList.add("hidden");
+      title.style.color = "#334155";
+      title.textContent = "太棒了！Great work!";
+      sub.textContent = "";
+      btn.disabled = false;
+      btn.className = "btn btn-green action-btn-main";
+      btn.textContent = "Play Again";
+    }
+
+    /* ==========================================================================
+       8. STUDY GUIDE MODAL (FLASHCARDS, LESSONS 1–4, PINYIN & STROKES)
+       ========================================================================== */
+    let cardIdx = 0;
+    let cardFlipped = false;
+
+    function openStudyModal() {
+      document.getElementById("study-modal").classList.add("open");
+      switchStudyTab("flashcards");
+    }
+
+    function closeStudyModal() {
+      document.getElementById("study-modal").classList.remove("open");
+    }
+
+    function switchStudyTab(tab) {
+      ["flashcards", "lesson1", "lesson2", "lesson3", "lesson4", "lab"].forEach(t => {
+        const el = document.getElementById("tab-" + t);
+        if (el) el.classList.toggle("active", t === tab);
+      });
+
+      const body = document.getElementById("study-body");
+      if (tab === "flashcards") {
+        renderFlashcardTab(body);
+      } else if (tab === "lesson1") {
+        renderLessonStudySection(body, LESSON1_VOCAB, LESSON1_SENTENCES, "Grammar: AA的 Reduplication (大大的眼睛) & Subject + 有 + AA的 + Noun");
+      } else if (tab === "lesson2") {
+        renderLessonStudySection(body, LESSON2_VOCAB, LESSON2_SENTENCES, "Grammar: Subject + Time Word (每天早上) + Verb Phrase (骑自行车去上学)");
+      } else if (tab === "lesson3") {
+        renderLessonStudySection(body, LESSON3_VOCAB, LESSON3_SENTENCES, "Grammar: Use of 吗 (Yes/No), 呢 (What about...?), and 和 (and)");
+      } else if (tab === "lesson4") {
+        renderLessonStudySection(body, LESSON4_VOCAB, LESSON4_SENTENCES, "Dialogue Pattern: 我喜欢穿 + [Color] + 的 + [Clothing]，你呢？");
+      } else {
+        renderLabStudyTab(body);
+      }
+    }
+
+    function renderFlashcardTab(container) {
+      const item = ALL_FLASHCARDS[cardIdx];
+      container.innerHTML = `
+        <div style="text-align:center;">
+          <div style="font-size:12px; font-weight:800; color:#94a3b8; text-transform:uppercase;">
+            Card ${cardIdx + 1} of ${ALL_FLASHCARDS.length} • ${item.lesson}
+          </div>
+
+          <div class="flashcard" onclick="flipCard()">
+            <div class="pinyin" style="font-size:18px; font-weight:800; color:var(--blue-dark);">${item.pinyin}</div>
+            <div class="zh" style="font-size:42px; font-weight:900; color:#1e293b; margin:8px 0;">${item.hanzi}</div>
+            ${cardFlipped
+              ? `<div style="margin-top:10px; padding:6px 16px; border-radius:999px; background:#d1fae5; color:#047857; font-weight:800; font-size:16px;">${item.en}</div>`
+              : `<div style="margin-top:10px; font-size:12px; font-weight:700; color:#94a3b8;">Tap card to reveal English</div>`
+            }
+          </div>
+
+          <div style="display:flex; justify-content:center; gap:10px;">
+            <button class="btn btn-white" style="padding:12px 18px; border-radius:14px;" onclick="prevCard()">◀ Prev</button>
+            <button class="btn btn-blue" style="padding:12px 22px; border-radius:14px;" onclick="speakChinese('${item.hanzi}', 0.95)">🔊 Listen</button>
+            <button class="btn btn-white" style="padding:12px 18px; border-radius:14px;" onclick="nextCard()">Next ▶</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function flipCard() {
+      cardFlipped = !cardFlipped;
+      speakChinese(ALL_FLASHCARDS[cardIdx].hanzi, 0.95);
+      renderFlashcardTab(document.getElementById("study-body"));
+    }
+
+    function prevCard() {
+      cardIdx = (cardIdx - 1 + ALL_FLASHCARDS.length) % ALL_FLASHCARDS.length;
+      cardFlipped = false;
+      speakChinese(ALL_FLASHCARDS[cardIdx].hanzi, 0.95);
+      renderFlashcardTab(document.getElementById("study-body"));
+    }
+
+    function nextCard() {
+      cardIdx = (cardIdx + 1) % ALL_FLASHCARDS.length;
+      cardFlipped = false;
+      speakChinese(ALL_FLASHCARDS[cardIdx].hanzi, 0.95);
+      renderFlashcardTab(document.getElementById("study-body"));
+    }
+
+    function renderLessonStudySection(container, vocabList, sentencesList, grammarTip) {
+      container.innerHTML = `
+        <div style="background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:14px; padding:10px 14px; font-size:12px; font-weight:800; color:#0369a1; margin-bottom:14px;">
+          💡 ${grammarTip}
+        </div>
+
+        <div class="study-section-title">Vocabulary & Numbers (${vocabList.length})</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:8px; margin-bottom:18px;">
+          ${vocabList.map(w => `
+            <button class="btn btn-white" style="padding:10px 12px; border-radius:14px; justify-content:space-between; text-align:left;"
+              onclick="speakChinese('${w.hanzi}', 0.95)">
+              <div>
+                <div class="pinyin" style="font-size:11px; color:var(--blue-dark);">${w.pinyin}</div>
+                <div class="zh" style="font-size:18px; font-weight:900; color:#1e293b;">${w.hanzi}</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:12px; font-weight:800; color:#475569;">${w.en}</div>
+                <div style="font-size:11px; color:var(--blue);">🔊</div>
+              </div>
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="study-section-title">Key Sentences & Dialogues</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${sentencesList.map(s => `
+            <div style="background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:14px; padding:10px 12px; display:flex; align-items:flex-start; gap:10px;">
+              <button class="btn btn-blue" style="width:36px; height:36px; border-radius:10px; flex-shrink:0;"
+                onclick="speakChinese('${s.hanzi}', 0.92)">🔊</button>
+              <div>
+                <div class="pinyin" style="font-size:12px; font-weight:800; color:var(--blue-dark);">${s.pinyin}</div>
+                <div class="zh" style="font-size:16px; font-weight:800; color:#1e293b;">${s.hanzi}</div>
+                <div style="font-size:12px; font-weight:700; color:#64748b; margin-top:2px;">${s.en}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderLabStudyTab(container) {
+      container.innerHTML = `
+        <div class="study-section-title">1. Four Tones on Simple Vowels (a, o, e, i, u, ü)</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:8px; margin-bottom:18px;">
+          ${TONE_VOWELS.map(row => `
+            <div style="background:#f8fafc; border:1.5px solid #e2e8f0; border-radius:14px; padding:10px; display:flex; align-items:center; justify-content:space-between; gap:6px;">
+              <span style="font-size:14px; font-weight:900; color:#7e22ce; width:24px;">${row.base}</span>
+              <div style="display:flex; gap:6px;">
+                ${row.tones.map(t => `
+                  <button class="btn btn-white" style="padding:6px 10px; border-radius:10px; font-size:16px; font-weight:900;"
+                    onclick="speakChinese('${t.ex}', 0.85, ${t.t})">${t.s}</button>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="study-section-title">2. Initials b, p, m, f + Simple Vowels</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(145px, 1fr)); gap:6px; margin-bottom:18px;">
+          ${BPMF_SYLLABLES.map(item => `
+            <button class="btn btn-white" style="padding:8px 10px; border-radius:12px; font-size:13px; justify-content:space-between;"
+              onclick="speakChinese('${item.speak}', 0.88, ${item.tone})">
+              <span>${item.combo}</span>
+              <span style="color:var(--blue); font-size:11px;">🔊</span>
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="study-section-title">3. Basic Strokes (笔画 • Sets 1 & 2)</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(145px, 1fr)); gap:10px;">
+          ${BASIC_STROKES.map(st => `
+            <button class="btn btn-white" style="padding:10px; border-radius:16px; flex-direction:column; text-align:center; gap:4px;"
+              onclick="speakChinese('${st.name}', 0.9)">
+              <div style="background:#fffbeb; border:1.5px solid #fde68a; border-radius:12px; padding:4px;">
+                ${renderStrokeSvg(st, 58)}
+              </div>
+              <div class="pinyin" style="font-size:11px; color:var(--blue-dark);">${st.pinyin}</div>
+              <div class="zh" style="font-size:16px; font-weight:900; color:#1e293b;">${st.name}</div>
+              <div style="font-size:10px; font-weight:700; color:#64748b;">${st.desc}</div>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       9. DEFENSIVE BOOTSTRAP ON DOMCONTENTLOADED
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", function () {
+      try {
+        goHome();
+      } catch (err) {
+        const stage = document.getElementById("game-stage");
+        if (stage) {
+          stage.innerHTML = `
+            <div style="background:#fff1f2; border:2px solid #fecdd3; border-radius:18px; padding:20px; color:#be123c; font-weight:800;">
+              <div style="font-size:18px; margin-bottom:6px;">⚠️ Something went wrong loading Mandarin Quest</div>
+              <div style="font-size:13px; font-family:monospace;">${err && err.message ? err.message : String(err)}</div>
+              <button class="btn btn-red" style="margin-top:12px; padding:10px 18px; border-radius:12px;" onclick="goHome()">Retry</button>
+            </div>
+          `;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
